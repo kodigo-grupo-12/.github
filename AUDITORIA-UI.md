@@ -112,14 +112,6 @@ Sus cinco pantallas principales:
 
 <div style="page-break-after: always;"></div>
 
-# Auditoría de UI de Cuéntame, pantalla por pantalla
-
-Recorrido completo de la app con sesión iniciada y datos sembrados, tomado contra el build web servido en local con emuladores de Auth y Firestore (390x844, como un teléfono). Las capturas están en `assets/auditoria-ui/capturas/`, referenciadas con ruta relativa.
-
-Cada pantalla aparece una sola vez: al limpiar el manual se detectó que buena parte de las capturas era la misma pantalla repetida (la navegación web recargaba Inicio y devolvía la misma vista con otro nombre de archivo). Se conservó una imagen por estado real y se corrigió el pie de cada una.
-
-Las observaciones marcadas "Expo Go" hay que confirmarlas en el dispositivo nativo: la web es solo una de las tres metas (nativo, Android, web).
-
 ## 2. La propuesta del proyecto
 
 ### 1. Introducción
