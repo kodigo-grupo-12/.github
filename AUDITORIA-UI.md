@@ -116,7 +116,7 @@ Sus cinco pantallas principales:
 
 ### 1. Introducción
 
-**Enfoque del proyecto:** aplicación con **Expo** para **Android** y **web** de control financiero personal (demo), integrada con un agente conversacional con **Gemini** (vía Firebase AI Logic) de solo lectura: consulta, suma y compara movimientos; no crea ni modifica movimientos ni registra gastos por chat.
+**Enfoque del proyecto:** aplicación con **Expo** para **Android** y **web** de control financiero personal (demo), con ingreso mediante cuenta de **Google**, datos guardados en **Cloud Firestore** con persistencia entre sesiones y sincronización en tiempo real entre los dispositivos de la misma cuenta, e integrada con un agente conversacional con **Gemini** (vía Firebase AI Logic) de solo lectura: consulta, suma y compara movimientos; no crea ni modifica movimientos ni registra gastos por chat.
 
 En esta etapa la aplicación se llama Cuéntame. El nombre puede cambiar.
 
