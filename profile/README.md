@@ -23,7 +23,7 @@
   <a href="https://kodigo-grupo-12.github.io/monorepo/"><img src="https://img.shields.io/badge/CU%C3%89NTAME-APP%20EN%20VIVO-89b4fa?style=for-the-badge&logo=expo&logoColor=cdd6f4&labelColor=1e1e2e" alt="App Cuéntame en vivo"/></a>
 </h3>
 
-[![Video promocional de Cuéntame (30 segundos)](https://raw.githubusercontent.com/kodigo-grupo-12/.github/main/Assets/video-promo/portada.png)](https://github.com/kodigo-grupo-12/.github/blob/main/Assets/video-promo/cuentame-promo-30s-1080p.mp4)
+[![Video promocional de Cuéntame (30 segundos)](https://raw.githubusercontent.com/kodigo-grupo-12/.github/main/Assets/video-promo/portada.png)](https://github.com/kodigo-grupo-12/.github/blob/main/https://raw.githubusercontent.com/kodigo-grupo-12/.github/main/Assets/video-promo/cuentame-promo-30s-1080p.mp4)
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/kodigo-grupo-12/.github/main/Assets/macchiato.png" width="400" alt="Divider"/>
