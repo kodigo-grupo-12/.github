@@ -26,8 +26,7 @@ Splash y seis pasos de onboarding, en el orden del carrusel: Presentación, Gast
 
 Botón "Continuar con Google" claro y centrado. Tras el popup de Auth, la app aterriza en la pantalla de bienvenida, que ofrece empezar con datos vacíos o con datos de ejemplo.
 
-![login](assets/auditoria-ui/capturas/pantalla007-login.png)
-![bienvenida](assets/auditoria-ui/capturas/pantalla008-bienvenida.png)
+![login y bienvenida](assets/auditoria-ui/capturas/login-bienvenida-collage.png)
 
 Observación: entre el cierre del popup y el primer contenido hay una espera sin indicador de carga (web). Verificar en Expo Go si aparece el spinner nativo.
 
@@ -53,11 +52,12 @@ Ambos estados se pintan bien y los totales cambian de ventana.
 
 El desglose con barras es correcto; la separación entre monto y porcentaje quedó corregida (hallazgo 4, `auditoria-ui-fixes`):
 
-![desglose corregido](assets/auditoria-ui/capturas/pantalla0111-inicio-desglose-corregida.png)
+En el collage, a la izquierda el estado original con el porcentaje pegado al monto y a la derecha el corregido:
+
+![desglose antes y despues](assets/auditoria-ui/capturas/desglose-antes-despues-collage.png)
 
 La lista de transacciones recientes usa rojo para gastos y verde para ingresos; el editor ahora coincide en el gasto (hallazgo 5 corregido en `auditoria-ui-fixes`).
 
-![desglose](assets/auditoria-ui/capturas/pantalla0111-inicio-desglose.png)
 
 ## 4. Transacciones
 
@@ -73,8 +73,7 @@ Sin captura válida: la ayuda "?" y el avance de día con "»»". En el recorrid
 
 El calendario marca con puntos los días con movimientos. Ver hallazgo 7.
 
-![calendario](assets/auditoria-ui/capturas/pantalla075-transacciones-calendario.png)
-![calendario dia 23](assets/auditoria-ui/capturas/pantalla0108-calendario-dia23.png)
+![calendario y dia 23](assets/auditoria-ui/capturas/calendario-collage.png)
 
 ### 4.2 Selector de cartera
 
@@ -86,9 +85,7 @@ Modal con el total y las carteras incluidas. Aquí también se ve el saldo negat
 
 El modal de edición carga categoría, cartera, nota y fecha de la transacción. En el formulario nuevo, los campos obligatorios quedan claros. El botón "Guardar" es grande y alcanzable con el pulgar.
 
-![editar transaccion](assets/auditoria-ui/capturas/pantalla041-editar-transaccion.png)
-![detalle](assets/auditoria-ui/capturas/pantalla097-transaccion-detalle.png)
-![nueva transaccion](assets/auditoria-ui/capturas/pantalla063-nueva-transaccion-form.png)
+![editor de transaccion](assets/auditoria-ui/capturas/editor-transaccion-collage.png)
 
 Observación: color del monto inconsistente con la lista de Inicio (hallazgo 5).
 
@@ -96,8 +93,7 @@ Observación: color del monto inconsistente con la lista de Inicio (hallazgo 5).
 
 Formulario de nueva cartera y pantalla de categorías (pestaña GASTO con sus categorías sembradas).
 
-![cartera nueva](assets/auditoria-ui/capturas/pantalla043-cartera-nueva.png)
-![categorias](assets/auditoria-ui/capturas/pantalla0104-cuenta-categorias.png)
+![cartera nueva y categorias](assets/auditoria-ui/capturas/carteras-categorias-collage.png)
 
 Sin captura válida: el formulario de nueva categoría y la lista de carteras fuera de Cuenta (la lista de carteras vive en Cuenta > Mis carteras, sección 10).
 
@@ -111,8 +107,7 @@ Tocar "Ver informes" o "Ver detalles" lanza el toast "En desarrollo" y no navega
 
 El chip del agente abre la conversación con preguntas de ejemplo. Al enviar una, queda sin respuesta visible (hallazgo 3).
 
-![agente](assets/auditoria-ui/capturas/pantalla024-agente.png)
-![agente pregunta enviada](assets/auditoria-ui/capturas/pantalla078-agente-respuesta.png)
+![agente](assets/auditoria-ui/capturas/agente-collage.png)
 
 ## 9. Deudas y préstamos
 
@@ -124,11 +119,7 @@ Pantalla vacía con el texto guía "Anotalos desde el + con «Deuda/Préstamo»"
 
 Perfil de la sesión y los seis acordeones: Mis carteras, Deudas y préstamos, Categorías, Soporte, Configuraciones y Acerca. Todos abren y cierran bien; el contenido coincide con lo esperado.
 
-![cuenta](assets/auditoria-ui/capturas/pantalla-nav-cuenta.png)
-![mis carteras](assets/auditoria-ui/capturas/pantalla031-carteras.png)
-![soporte](assets/auditoria-ui/capturas/pantalla0105-cuenta-soporte.png)
-![configuraciones](assets/auditoria-ui/capturas/pantalla0106-cuenta-configuraciones.png)
-![acerca](assets/auditoria-ui/capturas/pantalla0107-cuenta-acerca.png)
+![cuenta](assets/auditoria-ui/capturas/cuenta-collage.png)
 
 ## 11. Navegación inferior
 
