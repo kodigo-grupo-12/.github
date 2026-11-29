@@ -38,6 +38,7 @@
 1. **La aplicación y sus enlaces** — qué es, cómo está construida y dónde verla en vivo
 2. **Recorrido pantalla por pantalla** — entrada y onboarding, login y bienvenida, Inicio, Transacciones, editor de transacción, carteras y categorías, informes, Agente, deudas y préstamos, Cuenta y navegación inferior
 3. **Apéndice: las skills detrás de este recorrido** — qué skills construimos y cómo dirigieron al agente
+4. **Verificación de la documentación** — la propuesta cotejada contra el monorepo y al día
 
 <div style="page-break-after: always;"></div>
 
@@ -210,3 +211,7 @@ Este recorrido salió del mismo flujo con skills con el que se construyó toda l
 Cuatro son de fabricación propia, con el prefijo `ro-`: `ro-lanzar-trio`, `ro-show-me`, `ro-restate-goals` y `ro-post-session-review`. Sobre una de upstream también metimos mano: en `setup-matt-pocock-skills` corregimos la etiqueta del rol `ready-for-human` a `ready-to-merge`. Y el fork no es solo copiar: tiene convención de nombres documentada en FORK.md y sincronización automática contra upstream con systemd. Cada `SKILL.md` sigue el estándar Agent Skills: front matter con nombre y descripción semántica (cuándo usar la skill y cuándo no), instrucciones por pasos y recursos adicionales (plantillas, scripts, checklists).
 
 Las que dirigieron Cuéntame fueron `grill-with-docs` (con `grilling` y `domain-modeling`), `to-spec`, `to-tickets` y `setup-ts-deep-modules`; para la parte de UI móvil, `cwb-mobile-ui` y `theming` de Code With Beto. No son decoración: cambian cómo trabaja el agente. Con `grill-with-docs` no implementa nada hasta cerrar las decisiones con el dueño; así se fijaron, por ejemplo, el modal a pantalla completa del botón + (T006) y la lista congelada de 14 categorías (T007). Con `to-spec` y `to-tickets` cada grill termina en issues con criterio de listo y la implementación va ticket por ticket, con revisión humana antes del merge. El rastro completo quedó en el repositorio: los 19 ADRs de `docs/adr/`, los specs e issues de cada tarea y los prompts reales en `docs/evidencia-ia/prompts/` del monorepo.
+
+## Verificación de la documentación
+
+Antes de cerrar la entrega se cotejó la página de introducción de la propuesta ([kodigo-grupo-12.github.io/documentacion/propuesta/01-introduccion](https://kodigo-grupo-12.github.io/documentacion/propuesta/01-introduccion/)) contra el código real del monorepo, y quedó al día. Lo que el documento afirma es lo que hay en el código: Expo para Android y web con una sola aplicación, agente con Gemini vía Firebase AI Logic de solo lectura, cuatro pestañas más el botón central, y el saldo calculado al momento de mostrarlo, nunca guardado. Concretamente: el nombre del modelo vive solo en la configuración del agente y su carpeta no tiene ninguna llamada de escritura, Transacciones usa el calendario y el selector de cartera que la propuesta describe, Inicio calcula saldo e ingresos del mes al renderizar y Cuenta conserva carteras, deudas y categorías. Ya no queda rastro de las menciones antiguas a RubyLLM y Render.
