@@ -124,3 +124,11 @@ Perfil de la sesión y los seis acordeones: Mis carteras, Deudas y préstamos, C
 ## 11. Navegación inferior
 
 Los cuatro destinos del tab bar (Inicio, Transacciones, Agente, Cuenta) más el botón central "+", que abre el formulario de transacción. El tab bar es visible en todas las capturas anteriores; las capturas dedicadas a Inicio, Transacciones y Agente eran copias de esas pantallas y se quitaron.
+
+## Apéndice: las skills detrás de este recorrido
+
+Este recorrido salió del mismo flujo con skills con el que se construyó toda la app. Las skills viven en nuestro fork [robert-flo/skills](https://github.com/robert-flo/skills) (fork de [mattpocock/skills](https://github.com/mattpocock/skills)) y se instalan en `~/.agents/skills/`, de donde las descubre cualquier agente (Cursor, Antigravity, Claude Code).
+
+Cuatro son de fabricación propia, con el prefijo `ro-`: `ro-lanzar-trio`, `ro-show-me`, `ro-restate-goals` y `ro-post-session-review`. Sobre una de upstream también metimos mano: en `setup-matt-pocock-skills` corregimos la etiqueta del rol `ready-for-human` a `ready-to-merge`. Y el fork no es solo copiar: tiene convención de nombres documentada en FORK.md y sincronización automática contra upstream con systemd. Cada `SKILL.md` sigue el estándar Agent Skills: front matter con nombre y descripción semántica (cuándo usar la skill y cuándo no), instrucciones por pasos y recursos adicionales (plantillas, scripts, checklists).
+
+Las que dirigieron Cuéntame fueron `grill-with-docs` (con `grilling` y `domain-modeling`), `to-spec`, `to-tickets` y `setup-ts-deep-modules`; para la parte de UI móvil, `cwb-mobile-ui` y `theming` de Code With Beto. No son decoración: cambian cómo trabaja el agente. Con `grill-with-docs` no implementa nada hasta cerrar las decisiones con el dueño; así se fijaron, por ejemplo, el modal a pantalla completa del botón + (T006) y la lista congelada de 14 categorías (T007). Con `to-spec` y `to-tickets` cada grill termina en issues con criterio de listo y la implementación va ticket por ticket, con revisión humana antes del merge. El rastro completo quedó en el repositorio: los 19 ADRs de `docs/adr/`, los specs e issues de cada tarea y los prompts reales en `docs/evidencia-ia/prompts/` del monorepo.
