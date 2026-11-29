@@ -38,7 +38,7 @@
 1. **La aplicación y sus enlaces** — qué es, cómo está construida y dónde verla en vivo
 2. **Recorrido pantalla por pantalla** — entrada y onboarding, login y bienvenida, Inicio, Transacciones, editor de transacción, carteras y categorías, informes, Agente, deudas y préstamos, Cuenta y navegación inferior
 3. **Apéndice: las skills detrás de este recorrido** — qué skills construimos y cómo dirigieron al agente
-4. **Verificación de la documentación** — la propuesta cotejada contra el monorepo y al día
+4. **La propuesta: introducción** — el enfoque del proyecto tal como quedó, ya al día con el monorepo
 
 **Demo en video:** la app en 30 segundos — [ver el video](https://kodigo-grupo-12.github.io/documentacion/video-promo/)
 
@@ -216,6 +216,27 @@ Cuatro son de fabricación propia, con el prefijo `ro-`: `ro-lanzar-trio`, `ro-s
 
 Las que dirigieron Cuéntame fueron `grill-with-docs` (con `grilling` y `domain-modeling`), `to-spec`, `to-tickets` y `setup-ts-deep-modules`; para la parte de UI móvil, `cwb-mobile-ui` y `theming` de Code With Beto. No son decoración: cambian cómo trabaja el agente. Con `grill-with-docs` no implementa nada hasta cerrar las decisiones con el dueño; así se fijaron, por ejemplo, el modal a pantalla completa del botón + (T006) y la lista congelada de 14 categorías (T007). Con `to-spec` y `to-tickets` cada grill termina en issues con criterio de listo y la implementación va ticket por ticket, con revisión humana antes del merge. El rastro completo quedó en el repositorio: los 19 ADRs de `docs/adr/`, los specs e issues de cada tarea y los prompts reales en `docs/evidencia-ia/prompts/` del monorepo.
 
-## Verificación de la documentación
+## La propuesta: introducción
 
-Antes de cerrar la entrega se cotejó la página de introducción de la propuesta ([kodigo-grupo-12.github.io/documentacion/propuesta/01-introduccion](https://kodigo-grupo-12.github.io/documentacion/propuesta/01-introduccion/)) contra el código real del monorepo, y quedó al día. Lo que el documento afirma es lo que hay en el código: Expo para Android y web con una sola aplicación, agente con Gemini vía Firebase AI Logic de solo lectura, cuatro pestañas más el botón central, y el saldo calculado al momento de mostrarlo, nunca guardado. Concretamente: el nombre del modelo vive solo en la configuración del agente y su carpeta no tiene ninguna llamada de escritura, Transacciones usa el calendario y el selector de cartera que la propuesta describe, Inicio calcula saldo e ingresos del mes al renderizar y Cuenta conserva carteras, deudas y categorías. Ya no queda rastro de las menciones antiguas a RubyLLM y Render.
+**Enfoque del proyecto:** aplicación con **Expo** para **Android** y **web** de control financiero personal (demo), integrada con un agente conversacional con **Gemini** (vía Firebase AI Logic) de solo lectura: consulta, suma y compara movimientos; no crea ni modifica movimientos ni registra gastos por chat.
+
+En esta etapa la aplicación se llama Cuéntame. El nombre puede cambiar.
+
+### Qué es el proyecto
+
+Una persona lleva sus ingresos y sus gastos en un libro de movimientos. Cada movimiento tiene un monto en dólares (USD), una categoría y una fecha; el saldo es la suma de los ingresos menos la suma de los gastos y se calcula al mostrarlo. La necesidad que cubre la demo es mantener ese control sin apuntar en notas sueltas: saber qué entra, qué sale y en qué categoría se concentra el dinero.
+
+La entrega es una demo con una sola aplicación Expo, con cuatro pestañas y un botón central para anotar un movimiento:
+
+- **Inicio.** Resumen del mes, totales, desglose por categoría y transacciones recientes.
+- **Transacciones.** Lista del día con filtros, calendario y selector de cartera.
+- **Agente.** Un chat donde la persona pregunta por su libro y recibe una respuesta en lenguaje natural.
+- **Cuenta.** Perfil de la sesión, Mis carteras, Deudas y préstamos, Categorías y configuraciones.
+
+Android y la web muestran el mismo libro.
+
+### Qué aporta el agente de solo lectura
+
+El agente consulta el libro en lugar de escribirlo: lee movimientos, los suma y los compara, y responde con cifras del libro. Si le piden anotar, editar o borrar algo, indica que eso se hace en el área de ingresos o en la de gastos, y no lo hace. El límite es deliberado: la persona escribe el libro y el agente ayuda a leerlo.
+
+Combinar la aplicación con el agente aporta preguntas en lenguaje natural sobre datos reales del libro, sin que la persona tenga que buscar las cifras a mano.
