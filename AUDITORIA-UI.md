@@ -18,15 +18,9 @@ Los hallazgos marcados "Expo Go" hay que confirmarlos en el dispositivo nativo: 
 
 ## 1. Entrada y onboarding
 
-Splash y seis pasos de onboarding. Textos legibles, ritmo correcto, nada cortado. Controles: botón SALTAR en todos los pasos, y "INICIAR SESIÓN". El salto funciona y lleva directo a login.
+Splash y seis pasos de onboarding, en el orden del carrusel: Presentación, Gastos por mes, Balance de todo, Metas de ahorro, Agente y Privacidad. Textos legibles, ritmo correcto, nada cortado. Controles: botón SALTAR en todos los pasos, y "INICIAR SESIÓN". El salto funciona y lleva directo a login.
 
-![splash](assets/auditoria-ui/capturas/pantalla001-entrada-splash.png)
-![Presentación](assets/auditoria-ui/capturas/pantalla004-onboarding.png)
-![Gastos por mes](assets/auditoria-ui/capturas/pantalla005-onboarding.png)
-![Balance de todo](assets/auditoria-ui/capturas/pantalla001-onboarding.png)
-![Metas de ahorro](assets/auditoria-ui/capturas/pantalla006-onboarding.png)
-![Agente](assets/auditoria-ui/capturas/pantalla002-onboarding.png)
-![Privacidad](assets/auditoria-ui/capturas/pantalla003-onboarding.png)
+![Carrusel de onboarding: splash, Presentación, Gastos por mes, Balance de todo, Metas de ahorro, Agente y Privacidad](assets/auditoria-ui/capturas/onboarding-collage.png)
 
 ## 2. Login y bienvenida
 
@@ -131,9 +125,3 @@ Perfil de la sesión y los seis acordeones: Mis carteras, Deudas y préstamos, C
 ## 11. Navegación inferior
 
 Los cuatro destinos del tab bar (Inicio, Transacciones, Agente, Cuenta) más el botón central "+", que abre el formulario de transacción. El tab bar es visible en todas las capturas anteriores; las capturas dedicadas a Inicio, Transacciones y Agente eran copias de esas pantallas y se quitaron.
-
-## Pendiente de verificar en Expo Go
-
-- Hallazgos 1, 2, 3, 6 y 7 (pueden ser particulares del build web).
-- Capturas que faltan: informes y su detalle, la ayuda de transacciones, el formulario de nueva categoría y el color de los íconos de carteras entre pantallas.
-- Hápticos, transiciones y navbar en dedo, que la web no muestra.
