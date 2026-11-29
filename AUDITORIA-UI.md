@@ -43,7 +43,7 @@
 ## Índice
 
 1. **La aplicación y sus enlaces** — qué es Cuéntame, cómo está construida y dónde verla en vivo
-2. **La propuesta del proyecto** — introducción, descripción del problema, justificación e importancia, objetivos y alcances y límites
+2. **Resumen ejecutivo** — introducción, descripción del problema, justificación e importancia, objetivos y alcances y límites
 3. **Demostración de la aplicación** — el flujo completo en pantalla, de la entrada y onboarding a la navegación inferior
 4. **Apéndice: las skills detrás de este recorrido** — qué skills construimos y cómo dirigieron al agente
 
@@ -112,7 +112,7 @@ Sus cinco pantallas principales:
 
 <div style="page-break-after: always;"></div>
 
-## 2. La propuesta del proyecto
+## 2. Resumen ejecutivo
 
 ### 1. Introducción
 
