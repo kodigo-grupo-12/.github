@@ -36,9 +36,8 @@
 ## Índice
 
 1. **La aplicación y sus enlaces** — qué es, cómo está construida y dónde verla en vivo
-2. **Hallazgos (resumen)** — lo que la auditoría encontró
-3. **Recorrido pantalla por pantalla** — entrada y onboarding, login y bienvenida, Inicio, Transacciones, editor de transacción, carteras y categorías, informes, Agente, deudas y préstamos, Cuenta y navegación inferior
-4. **Apéndice: las skills detrás de este recorrido** — qué skills construimos y cómo dirigieron al agente
+2. **Recorrido pantalla por pantalla** — entrada y onboarding, login y bienvenida, Inicio, Transacciones, editor de transacción, carteras y categorías, informes, Agente, deudas y préstamos, Cuenta y navegación inferior
+3. **Apéndice: las skills detrás de este recorrido** — qué skills construimos y cómo dirigieron al agente
 
 <div style="page-break-after: always;"></div>
 
