@@ -3,10 +3,6 @@
 <!-- ============================================================ -->
 <div align="center" style="page-break-after: always;">
 
-<p>
-  <img src="https://raw.githubusercontent.com/kodigo-grupo-12/.github/main/Assets/cuentame-web-512.png" width="110" alt="Ícono de Cuéntame"/>
-</p>
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kodigo-grupo-12/.github/main/Assets/kodigo_logo_dark.png">
   <img src="https://raw.githubusercontent.com/kodigo-grupo-12/.github/main/Assets/kodigo_logo.png" width="240" alt="Kodigo"/>
@@ -16,14 +12,18 @@
 
 &nbsp;
 
-<h1>Cuéntame</h1>
+<p>
+  <img src="https://raw.githubusercontent.com/kodigo-grupo-12/.github/main/Assets/cuentame-web-512.png" width="110" alt="Ícono de Cuéntame"/>
+</p>
+
+<h1>Cuéntame app</h1>
 <h3>Aplicación de finanzas personales con agente de IA</h3>
 <p><strong>Informe de entrega: auditoría de UI y recorrido de la aplicación</strong></p>
 
 &nbsp;
 
 <p><strong>INSTRUCTOR</strong><br/>Ing. Ronald Mejía</p>
-<p><strong>GRUPO 12</strong><br/>Roberto Carlos Flores Quintanilla · Raúl Alfredo Hernández Miranda · Katherine Noemy Vega Arriaza · Kevin Geovani Hernandez Garcia</p>
+<p><strong>GRUPO 12</strong><br/>Roberto Carlos Flores Quintanilla<br/>Raúl Alfredo Hernández Miranda<br/>Katherine Noemy Vega Arriaza<br/>Kevin Geovani Hernandez Garcia</p>
 <p><strong>FECHA DE ENTREGA</strong><br/>Domingo, 29 de noviembre de 2026 — 23:59</p>
 
 <img src="https://raw.githubusercontent.com/kodigo-grupo-12/.github/main/Assets/macchiato.png" width="400" alt=""/>
