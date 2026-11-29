@@ -233,7 +233,7 @@ Las que dirigieron Cuéntame fueron `grill-with-docs` (con `grilling` y `domain-
 
 En esta etapa la aplicación se llama Cuéntame. El nombre puede cambiar.
 
-### Qué es el proyecto
+#### Qué es el proyecto
 
 Una persona lleva sus ingresos y sus gastos en un libro de movimientos. Cada movimiento tiene un monto en dólares (USD), una categoría y una fecha; el saldo es la suma de los ingresos menos la suma de los gastos y se calcula al mostrarlo. La necesidad que cubre la demo es mantener ese control sin apuntar en notas sueltas: saber qué entra, qué sale y en qué categoría se concentra el dinero.
 
@@ -246,7 +246,7 @@ La entrega es una demo con una sola aplicación Expo, con cuatro pestañas y un 
 
 Android y la web muestran el mismo libro.
 
-### Qué aporta el agente de solo lectura
+#### Qué aporta el agente de solo lectura
 
 El agente consulta el libro en lugar de escribirlo: lee movimientos, los suma y los compara, y responde con cifras del libro. Si le piden anotar, editar o borrar algo, indica que eso se hace en el área de ingresos o en la de gastos, y no lo hace. El límite es deliberado: la persona escribe el libro y el agente ayuda a leerlo.
 
