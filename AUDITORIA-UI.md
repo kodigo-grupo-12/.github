@@ -114,19 +114,17 @@ Observación: entre el cierre del popup y el primer contenido hay una espera sin
 
 Resumen del mes, totales, desglose por categoría, transacciones recientes y accesos rápidos.
 
-![inicio](assets/auditoria-ui/capturas/pantalla010-inicio.png)
+En el collage, de izquierda a derecha: la pantalla base, el toggle "Ocultar montos" activo y el cambio Mes / Semana:
+
+![inicio](assets/auditoria-ui/capturas/inicio-collage.png)
 
 ### 3.1 Montos ocultos
 
-El toggle "Ocultar montos" oculta seguro, carteras y delta, pero deja el Balance total visible, re-verificado el 29 nov en el build corregido. Expo Go.
-
-![montos ocultos](assets/auditoria-ui/capturas/pantalla071-inicio-montos-ocultos.png)
+El toggle "Ocultar montos" oculta seguro, carteras y delta, pero deja el Balance total visible (segunda pantalla del collage), re-verificado el 29 nov en el build corregido. Expo Go.
 
 ### 3.2 Toggle Mes / Semana
 
-Ambos estados se pintan bien y los totales cambian de ventana.
-
-![toggle mes](assets/auditoria-ui/capturas/pantalla053-inicio-toggle-mes.png)
+Ambos estados se pintan bien y los totales cambian de ventana (tercera pantalla del collage).
 
 ### 3.3 Desglose por categoría
 
@@ -143,7 +141,9 @@ La lista de transacciones recientes usa rojo para gastos y verde para ingresos; 
 
 Lista del día con filtros, calendario semanal y selector de cartera.
 
-![transacciones](assets/auditoria-ui/capturas/pantalla072-transacciones-base.png)
+En el collage: a la izquierda la lista del día con su saldo y el filtro de cartera; a la derecha el modal "Seleccionar cartera" con el total y las carteras incluidas:
+
+![transacciones](assets/auditoria-ui/capturas/transacciones-collage.png)
 
 Sin captura válida: la ayuda "?" y el avance de día con "»»". En el recorrido, esos toques lanzaban el toast "En desarrollo" y devolvían la misma vista, así que las capturas correspondientes eran repeticiones y se quitaron. Pendiente en Expo Go.
 
@@ -155,9 +155,7 @@ El calendario marca con puntos los días con movimientos, pero solo muestra la s
 
 ### 4.2 Selector de cartera
 
-Modal con el total y las carteras incluidas. El formato unificado del saldo negativo quedó corregido y fusionado (PR #169); la captura es anterior a esa corrección.
-
-![selector cartera](assets/auditoria-ui/capturas/pantalla077-transacciones-selector-cartera.png)
+Modal con el total y las carteras incluidas (a la derecha del collage de arriba). El formato unificado del saldo negativo quedó corregido y fusionado (PR #169); la captura es anterior a esa corrección.
 
 ## 5. Editor y formulario de transacción
 
@@ -191,9 +189,9 @@ El chip del agente abre la conversación con preguntas de ejemplo. Al enviar una
 
 Con el historial de ejemplo cargado, la pantalla muestra los totales "Me deben $ 60.00" y "Debo $ 515.00" y tres compromisos: el préstamo a Diego (cuota 3 de 4, vence 5 dic), el préstamo de Brenda (vence 17 dic) y la compra a cuotas de Tienda El Roble (cuota 2 de 12, vence 15 dic). El detalle de Diego abre con monto, abonado y pendiente, el calendario de cuotas (dos pagadas de cuatro), la próxima cuota y los abonos ya registrados. Sin datos de ejemplo ("Empezar de cero"), la pantalla vuelve al texto guía "Anotalos desde el + con «Deuda/Préstamo»".
 
-![deudas con datos de ejemplo](assets/auditoria-ui/capturas/pantalla0103-deudas-ejemplo.png)
+En el collage: a la izquierda la lista de compromisos con los totales "Me deben $ 60.00" y "Debo $ 515.00"; a la derecha el detalle de Diego:
 
-![detalle del préstamo a Diego](assets/auditoria-ui/capturas/pantalla0104-compromiso-detalle.png)
+![deudas y prestamos con datos de ejemplo](assets/auditoria-ui/capturas/deudas-ejemplo-collage.png)
 
 ## 10. Cuenta
 
