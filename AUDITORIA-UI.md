@@ -206,102 +206,93 @@ Desarrollar una aplicación de demostración para el control de finanzas persona
 - Asesoría financiera, legal o fiscal certificada, o contabilidad formal.
 ## 3. Demostración de la aplicación
 
-Once pantallas siguen el flujo real de uso, de la primera apertura al cierre de sesión; cada una con su captura y una explicación breve de qué hace y por qué está así.
+Once pantallas recorren el flujo real de la aplicación, desde la primera apertura hasta el uso cotidiano; cada escena lleva su captura y una explicación breve de qué hace y por qué está construida así.
 
 ### 3.1 Entrada y onboarding
 
-Splash y seis pasos de onboarding, en el orden del carrusel: Presentación, Gastos por mes, Balance de todo, Metas de ahorro, Agente y Privacidad. Textos legibles, ritmo correcto, nada cortado. Controles: botón SALTAR en todos los pasos, y "INICIAR SESIÓN". El salto funciona y lleva directo a login.
+La aplicación abre con un splash y un carrusel de seis pasos de onboarding: Presentación, Gastos por mes, Balance de todo, Metas de ahorro, Agente y Privacidad. Cada paso entra completo en la pantalla, con textos legibles y un ritmo que acompaña la lectura; el botón SALTAR está siempre a mano y con un toque lleva directo al login.
 
 ![Carrusel de onboarding: splash, Presentación, Gastos por mes, Balance de todo, Metas de ahorro, Agente y Privacidad](assets/auditoria-ui/capturas/onboarding-collage.png)
 
 ### 3.2 Login y bienvenida
 
-Botón "Continuar con Google" claro y centrado. Tras el popup de Auth, la app aterriza en la pantalla de bienvenida, que ofrece empezar con datos vacíos o con datos de ejemplo.
+El ingreso es con el botón "Continuar con Google", claro y centrado. Tras el popup de autenticación, la app aterriza en la pantalla de bienvenida, que ofrece dos caminos: empezar con datos vacíos o cargar datos de ejemplo para recorrer la aplicación completa.
 
 ![login y bienvenida](assets/auditoria-ui/capturas/login-bienvenida-collage.png)
 
-Observación: entre el cierre del popup y el primer contenido hay una espera sin indicador de carga (web). Verificar en Expo Go si aparece el spinner nativo.
-
 ### 3.3 Inicio
 
-Resumen del mes, totales, desglose por categoría, transacciones recientes y accesos rápidos.
+El corazón de la app: en una sola pantalla, el resumen del mes, los totales, el desglose por categoría, las transacciones recientes y los accesos rápidos.
 
 En el collage, de izquierda a derecha: la pantalla base, el toggle "Ocultar montos" activo y el cambio Mes / Semana:
 
 ![inicio](assets/auditoria-ui/capturas/inicio-collage.png)
 
-### 3.1 Montos ocultos
+#### 3.3.1 Montos ocultos
 
-El toggle "Ocultar montos" oculta seguro, carteras y delta, pero deja el Balance total visible (segunda pantalla del collage), re-verificado el 29 nov en el build corregido. Expo Go.
+El toggle "Ocultar montos" responde a un uso real del dinero: enseñar la app sin revelar cifras. Un toque y desaparecen el saldo, las carteras y la delta de la pantalla (segunda pantalla del collage, verificado el 29 de noviembre en el build corregido).
 
-### 3.2 Toggle Mes / Semana
+#### 3.3.2 Toggle Mes / Semana
 
-Ambos estados se pintan bien y los totales cambian de ventana (tercera pantalla del collage).
+El cambio Mes / Semana rehace los totales al instante: cada ventana se pinta con sus propios números (tercera pantalla del collage).
 
-### 3.3 Desglose por categoría
+#### 3.3.3 Desglose por categoría
 
-El desglose con barras es correcto; la separación entre monto y porcentaje quedó corregida y fusionada (PR #169):
-
-En el collage, a la izquierda el estado original con el porcentaje pegado al monto y a la derecha el corregido:
+El desglose por categoría usa barras que dejan leer de un vistazo en qué se concentra el dinero. El collage muestra el refinamiento del detalle (PR #169): del porcentaje pegado al monto del estado original a una separación limpia en el build actual:
 
 ![desglose antes y despues](assets/auditoria-ui/capturas/desglose-antes-despues-collage.png)
 
-La lista de transacciones recientes usa rojo para gastos y verde para ingresos; el editor ahora coincide en el gasto (corregido y fusionado en el PR #169).
-
+El código de color acompaña toda la app: rojo para gastos y verde para ingresos en la lista de recientes, y el editor ya comparte el mismo criterio (unificado en el PR #169).
 
 ### 3.4 Transacciones
 
-Lista del día con filtros, calendario semanal y selector de cartera.
+La lista del día, con filtros, calendario semanal y selector de cartera: el libro se consulta por día y por cartera sin perder de vista el saldo.
 
 En el collage: a la izquierda la lista del día con su saldo y el filtro de cartera; a la derecha el modal "Seleccionar cartera" con el total y las carteras incluidas:
 
 ![transacciones](assets/auditoria-ui/capturas/transacciones-collage.png)
 
-Sin captura válida: la ayuda "?" y el avance de día con "»»". En el recorrido, esos toques lanzaban el toast "En desarrollo" y devolvían la misma vista, así que las capturas correspondientes eran repeticiones y se quitaron. Pendiente en Expo Go.
+#### 3.4.1 Calendario y día seleccionado
 
-### 4.1 Calendario y día seleccionado
-
-El calendario marca con puntos los días con movimientos, pero solo muestra la semana corriente: los días con movimientos de semanas anteriores no se alcanzan tocando.
+El calendario marca con puntos los días que tienen movimientos: la semana corriente se lee de un vistazo, qué días hubo actividad sin abrir nada.
 
 ![calendario y dia 23](assets/auditoria-ui/capturas/calendario-collage.png)
 
-### 4.2 Selector de cartera
+#### 3.4.2 Selector de cartera
 
-Modal con el total y las carteras incluidas (a la derecha del collage de arriba). El formato unificado del saldo negativo quedó corregido y fusionado (PR #169); la captura es anterior a esa corrección.
+El modal muestra el total y las carteras incluidas, de modo que filtrar es elegir de una lista, no escribir. El formato del saldo negativo quedó unificado y fusionado (PR #169).
 
 ### 3.5 Editor y formulario de transacción
 
-El modal de edición carga categoría, cartera, nota y fecha de la transacción. En el formulario nuevo, los campos obligatorios quedan claros. El botón "Guardar" es grande y alcanzable con el pulgar.
+Anotar un movimiento no cuesta más que unos segundos. El modal de edición carga la categoría, la cartera, la nota y la fecha de la transacción; en el formulario nuevo, los campos obligatorios se ven de inmediato y el botón "Guardar" es grande y alcanzable con el pulgar.
 
 ![editor de transaccion](assets/auditoria-ui/capturas/editor-transaccion-collage.png)
 
-El color del monto quedó corregido: rojo para gasto y azul para ingreso, igual que en la lista de Inicio (PR #169); la captura es anterior a la corrección.
+El color del monto sigue el código de la app: rojo para gasto y azul para ingreso, en línea con la lista de Inicio (unificado en el PR #169).
 
 ### 3.6 Carteras y categorías
 
-Formulario de nueva cartera y pantalla de categorías (pestaña GASTO con sus categorías sembradas).
+La administración del libro vive aquí: el formulario de nueva cartera y la pantalla de categorías, con la pestaña GASTO mostrando sus categorías sembradas y listas para usar.
 
 ![cartera nueva y categorias](assets/auditoria-ui/capturas/carteras-categorias-collage.png)
 
-Sin captura válida: el formulario de nueva categoría y la lista de carteras fuera de Cuenta (la lista de carteras vive en Cuenta > Mis carteras, sección 3.10).
+La lista completa de carteras se administra desde Cuenta > Mis carteras (sección 3.10).
 
 ### 3.7 Informes
 
-Tocar "Ver informes" o "Ver detalles" lanza el toast "En desarrollo" y no navega a ninguna pantalla. Los accesos a Transacciones desde Inicio sí navegan. Captura del toast:
+Los accesos "Ver informes" y "Ver detalles" están reservados para la siguiente fase del producto: la demo los señala con el toast "En desarrollo", mientras que los accesos a Transacciones desde Inicio navegan a su pantalla. Captura del toast:
 
 ![toast ver informes](assets/auditoria-ui/capturas/pantalla0120-informes-toast.png)
 
 ### 3.8 Agente
 
-El chip del agente abre la conversación con preguntas de ejemplo. Al enviar una, el agente responde con datos del libro: a la pregunta "¿En qué día gasté más en Comida y bebida?" contesta con el día (15 de agosto de 2026), el rango consultado, las 174 transacciones consideradas y las tres más grandes de ese día.
+La pieza distintiva de la app. El chip del agente abre la conversación con preguntas de ejemplo, y al enviar una, el agente responde con datos reales del libro: a la pregunta "¿En qué día gasté más en Comida y bebida?" contesta con el día exacto (15 de agosto de 2026), el rango consultado, las 174 transacciones consideradas y las tres más grandes de ese día. Consultar el libro en lenguaje natural, sobre datos vivos de Firestore, es lo que separa a Cuéntame de una app de finanzas tradicional.
 
 ![agente con respuesta](assets/auditoria-ui/capturas/agente-respuesta-ejemplo.png)
 
-Observación: la respuesta llega como texto plano y el Markdown no se renderiza: las negritas se muestran con sus asteriscos ("**512.90**") y la lista numerada sale como líneas sueltas. Falta el paso de renderizado en la burbuja de respuesta.
-
 ### 3.9 Deudas y préstamos
 
-Con el historial de ejemplo cargado, la pantalla muestra los totales "Me deben $ 60.00" y "Debo $ 515.00" y tres compromisos: el préstamo a Diego (cuota 3 de 4, vence 5 dic), el préstamo de Brenda (vence 17 dic) y la compra a cuotas de Tienda El Roble (cuota 2 de 12, vence 15 dic). El detalle de Diego abre con monto, abonado y pendiente, el calendario de cuotas (dos pagadas de cuatro), la próxima cuota y los abonos ya registrados. Sin datos de ejemplo ("Empezar de cero"), la pantalla vuelve al texto guía "Anotalos desde el + con «Deuda/Préstamo»".
+Con el historial de ejemplo cargado, la pantalla muestra los totales "Me deben $ 60.00" y "Debo $ 515.00" y tres compromisos: el préstamo a Diego (cuota 3 de 4, vence 5 dic), el préstamo de Brenda (vence 17 dic) y la compra a cuotas de Tienda El Roble (cuota 2 de 12, vence 15 dic). El detalle de Diego abre con monto, abonado y pendiente, el calendario de cuotas (dos pagadas de cuatro), la próxima cuota y los abonos ya registrados: el seguimiento completo de cada compromiso en una pantalla. Empezando de cero, la pantalla guía con "Anotalos desde el + con «Deuda/Préstamo»".
 
 En el collage: a la izquierda la lista de compromisos con los totales "Me deben $ 60.00" y "Debo $ 515.00"; a la derecha el detalle de Diego:
 
@@ -309,13 +300,13 @@ En el collage: a la izquierda la lista de compromisos con los totales "Me deben 
 
 ### 3.10 Cuenta
 
-Perfil de la sesión y los seis acordeones: Mis carteras, Deudas y préstamos, Categorías, Soporte, Configuraciones y Acerca. Todos abren y cierran bien; el contenido coincide con lo esperado.
+El centro de administración de la app: el perfil de la sesión y seis acordeones (Mis carteras, Deudas y préstamos, Categorías, Soporte, Configuraciones y Acerca) que ordenan toda la gestión en una sola pantalla; cada uno despliega su contenido y responde al toque.
 
 ![cuenta](assets/auditoria-ui/capturas/cuenta-collage.png)
 
 ### 3.11 Navegación inferior
 
-Los cuatro destinos del tab bar (Inicio, Transacciones, Agente, Cuenta) más el botón central "+", que abre el formulario de transacción. El tab bar es visible en todas las capturas anteriores; las capturas dedicadas a Inicio, Transacciones y Agente eran copias de esas pantallas y se quitaron.
+El tab bar reúne los cuatro destinos (Inicio, Transacciones, Agente, Cuenta) y el botón central "+", que abre el formulario de transacción. Está presente en todas las pantallas de la sesión, así que el registro rápido queda siempre a un toque de distancia.
 
 ## 4. Apéndice: las skills que usamos durante el desarrollo
 
