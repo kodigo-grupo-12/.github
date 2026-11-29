@@ -22,6 +22,15 @@
 
 &nbsp;
 
+<p><strong>VER LA APP EN VIVO · DEMO INTERACTIVA EN EL NAVEGADOR</strong></p>
+<p>
+  <a href="https://kodigo-grupo-12.github.io/monorepo/"><img src="https://img.shields.io/badge/ABRIR_LA_APP_CU%C3%89NTAME-CLIC_AQU%C3%8D_%E2%96%B6-a6e3a1?style=for-the-badge&logo=expo&logoColor=1e1e2e&labelColor=1e1e2e" alt="Abrir la app Cuéntame en vivo"/></a>
+</p>
+<p><a href="https://kodigo-grupo-12.github.io/monorepo/">https://kodigo-grupo-12.github.io/monorepo/</a><br/>
+Corre en el navegador · datos de demo · sin instalar nada</p>
+
+&nbsp;
+
 <p><strong>INSTRUCTOR</strong><br/>Ing. Ronald Mejía</p>
 <p><strong>GRUPO 12</strong><br/>Roberto Carlos Flores Quintanilla<br/>Raúl Alfredo Hernández Miranda<br/>Katherine Noemy Vega Arriaza<br/>Kevin Geovani Hernandez Garcia</p>
 <p><strong>FECHA DE ENTREGA</strong><br/>Domingo, 29 de noviembre de 2026 — 23:59</p>
