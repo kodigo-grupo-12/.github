@@ -46,6 +46,7 @@
 2. **Resumen ejecutivo** — introducción, descripción del problema, justificación e importancia, objetivos y alcances y límites
 3. **Demostración de la aplicación** — el flujo completo en pantalla, de la entrada y onboarding a la navegación inferior
 4. **Apéndice: las skills que usamos durante el desarrollo** — qué skills construimos y cómo dirigieron al agente
+5. **Conclusiones y agradecimiento** — cierre de la demo y agradecimiento al instructor
 
 <div align="center">
 
@@ -321,3 +322,9 @@ Para desarrollar Cuéntame usamos `grill-with-docs` (junto con `grilling` y `dom
 No están de adorno: cambian la forma en que trabaja el agente. Con `grill-with-docs`, el agente no implementa nada hasta cerrar las decisiones con el dueño del producto. Así quedaron definidos, por ejemplo, el modal a pantalla completa del botón + (T006) y la lista congelada de 14 categorías (T007). Con `to-spec` y `to-tickets`, cada sesión de grill termina en issues con su criterio de listo, y la implementación avanza ticket por ticket, con revisión humana antes del merge.
 
 Todo el rastro quedó en el repositorio: los 19 ADRs de `docs/adr/`, los specs e issues de cada tarea y los prompts reales en `docs/evidencia-ia/prompts/` del monorepo.
+
+## 5. Conclusiones y agradecimiento
+
+Cuéntame app demuestra que una idea puede llegar hasta una aplicación real y funcionando en Android y en la web, con un agente conversacional que consulta datos vivos y un flujo de desarrollo documentado de principio a fin. El recorrido de once pantallas de este documento deja constancia del resultado; las skills, los ADRs y los prompts dejan constancia del camino.
+
+Agradecemos al Ing. Ronald Mejía, nuestro instructor, por los conocimientos compartidos a lo largo del programa. Este trabajo es muestra del progreso alcanzado y de la puesta en práctica de lo aprendido en AI For Devs.
