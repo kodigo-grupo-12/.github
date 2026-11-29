@@ -45,7 +45,8 @@
 <p align="center">
   <strong>INTEGRANTES</strong><br/>
   Roberto Carlos Flores Quintanilla<br/>
-  Raúl Alfredo Hernández Miranda
+  Raúl Alfredo Hernández Miranda<br/>
+  Katherine Noemy Vega Arriaza
   <!-- Agrega tu nombre aquí como tu primer commit -->
 </p>
 
