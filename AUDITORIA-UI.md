@@ -47,7 +47,21 @@
 3. **Demostración de la aplicación** — el flujo completo en pantalla, de la entrada y onboarding a la navegación inferior
 4. **Apéndice: las skills detrás de este recorrido** — qué skills construimos y cómo dirigieron al agente
 
-**Demo en video:** la app en 30 segundos — [ver el video](https://kodigo-grupo-12.github.io/documentacion/video-promo/)
+<div align="center">
+
+&nbsp;
+
+<strong>DEMO EN VIDEO: LA APP EN 30 SEGUNDOS</strong>
+
+&nbsp;
+
+[![Video promocional de Cuéntame (30 segundos)](https://raw.githubusercontent.com/kodigo-grupo-12/.github/main/Assets/video-promo/portada.png)](https://kodigo-grupo-12.github.io/documentacion/video-promo/)
+
+[Ver el video](https://kodigo-grupo-12.github.io/documentacion/video-promo/)
+
+&nbsp;
+
+</div>
 
 <div style="page-break-after: always;"></div>
 
