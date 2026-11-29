@@ -1,3 +1,90 @@
+<!-- ============================================================ -->
+<!-- CARÁTULA                                                     -->
+<!-- ============================================================ -->
+<div align="center" style="page-break-after: always;">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kodigo-grupo-12/.github/main/Assets/kodigo_logo_dark.png">
+  <img src="https://raw.githubusercontent.com/kodigo-grupo-12/.github/main/Assets/kodigo_logo.png" width="240" alt="Kodigo"/>
+</picture>
+
+<h6>FORMAMOS TALENTO TECH EN EL SALVADOR Y LATINOAMÉRICA</h6>
+
+&nbsp;
+
+<h1>Cuéntame</h1>
+<h3>Aplicación de finanzas personales con agente de IA</h3>
+<p><strong>Informe de entrega: auditoría de UI y recorrido de la aplicación</strong></p>
+
+&nbsp;
+
+<p><strong>INSTRUCTOR</strong><br/>Ing. Ronald Mejía</p>
+<p><strong>GRUPO 12</strong><br/>Roberto Carlos Flores Quintanilla · Raúl Alfredo Hernández Miranda · Katherine Noemy Vega Arriaza · Kevin Geovani Hernandez Garcia</p>
+<p><strong>FECHA DE ENTREGA</strong><br/>Domingo, 29 de noviembre de 2026 — 23:59</p>
+
+<img src="https://raw.githubusercontent.com/kodigo-grupo-12/.github/main/Assets/macchiato.png" width="400" alt=""/>
+
+</div>
+
+<!-- ============================================================ -->
+<!-- ÍNDICE                                                       -->
+<!-- ============================================================ -->
+## Índice
+
+1. **La aplicación y sus enlaces** — qué es, cómo está construida y dónde verla en vivo
+2. **Hallazgos (resumen)** — lo que la auditoría encontró
+3. **Recorrido pantalla por pantalla** — entrada y onboarding, login y bienvenida, Inicio, Transacciones, editor de transacción, carteras y categorías, informes, Agente, deudas y préstamos, Cuenta y navegación inferior
+4. **Apéndice: las skills detrás de este recorrido** — qué skills construimos y cómo dirigieron al agente
+
+<div style="page-break-after: always;"></div>
+
+<!-- ============================================================ -->
+<!-- 1. LA APLICACIÓN Y SUS ENLACES                               -->
+<!-- ============================================================ -->
+## La aplicación y sus enlaces
+
+**Cuéntame** es una app de finanzas personales para llevar el control del dinero propio: registra ingresos, gastos, préstamos y deudas, guarda cada movimiento en Firebase y mantiene el saldo al día con sincronización en tiempo real entre dispositivos. Está construida con **Expo** (React Native y TypeScript) sobre una sola base de código que corre en Android y en la web; el ingreso es con cuenta de Google y el libro vive en **Cloud Firestore**, con persistencia y datos que se reflejan al instante en cada dispositivo. Un **agente conversacional**, alimentado por Gemini a través de Firebase AI Logic, consulta el libro en tiempo real y responde preguntas sobre las transacciones.
+
+Sus cinco pantallas principales:
+
+| Pantalla | Qué hace |
+| :--- | :--- |
+| **Inicio** | Resumen rápido del estado financiero: saldo con gráfico, desglose por categoría y cambio entre Mes y Semana. |
+| **Transacciones** | Detalle de los movimientos agrupados por fecha, con calendario para elegir el día y filtro por cartera. |
+| **Nueva transacción** | Formulario para anotar en segundos un gasto, un ingreso, un préstamo o una deuda. |
+| **Agente** | Conversación en tiempo real sobre las transacciones: el agente lee el libro y responde. |
+| **Cuenta** | Administración de carteras y categorías, configuración y sesión. |
+
+### Enlaces en vivo
+
+<div align="center">
+
+&nbsp;
+
+[![ORGANIZACIÓN](https://img.shields.io/badge/ORGANIZACI%C3%93N-GITHUB-cba6f7?style=for-the-badge&logo=github&logoColor=cdd6f4&labelColor=1e1e2e)](https://github.com/kodigo-grupo-12)
+
+&nbsp;
+
+[![CUÉNTAME](https://img.shields.io/badge/CU%C3%89NTAME-APP%20EN%20VIVO-89b4fa?style=for-the-badge&logo=expo&logoColor=cdd6f4&labelColor=1e1e2e)](https://kodigo-grupo-12.github.io/monorepo/) &nbsp; [![MONOREPO](https://img.shields.io/badge/MONOREPO-C%C3%93DIGO%20FUENTE-a6e3a1?style=for-the-badge&logo=github&logoColor=cdd6f4&labelColor=1e1e2e)](https://github.com/kodigo-grupo-12/monorepo)
+
+&nbsp;
+
+[![DOCUMENTACIÓN](https://img.shields.io/badge/DOCUMENTACI%C3%93N-EN%20VIVO-cba6f7?style=for-the-badge&logo=gitbook&logoColor=cdd6f4&labelColor=1e1e2e)](https://kodigo-grupo-12.github.io/documentacion/) &nbsp; [![REPOSITORIO](https://img.shields.io/badge/DOCUMENTACI%C3%93N-REPOSITORIO-94e2d5?style=for-the-badge&logo=github&logoColor=cdd6f4&labelColor=1e1e2e)](https://github.com/kodigo-grupo-12/documentacion)
+
+&nbsp;
+
+</div>
+
+| Recurso | Enlace |
+| :--- | :--- |
+| Organización del Grupo 12 | https://github.com/kodigo-grupo-12 |
+| App Cuéntame en vivo (Expo web) | https://kodigo-grupo-12.github.io/monorepo/ |
+| Monorepo, código fuente | https://github.com/kodigo-grupo-12/monorepo |
+| Documentación en vivo | https://kodigo-grupo-12.github.io/documentacion/ |
+| Repositorio de la documentación | https://github.com/kodigo-grupo-12/documentacion |
+
+<div style="page-break-after: always;"></div>
+
 # Auditoría de UI de Cuéntame, pantalla por pantalla
 
 Recorrido completo de la app con sesión iniciada y datos sembrados, tomado contra el build web servido en local con emuladores de Auth y Firestore (390x844, como un teléfono). Las capturas están en `assets/auditoria-ui/capturas/`, referenciadas con ruta relativa.
