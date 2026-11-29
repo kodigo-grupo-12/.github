@@ -40,6 +40,8 @@
 3. **Apéndice: las skills detrás de este recorrido** — qué skills construimos y cómo dirigieron al agente
 4. **Verificación de la documentación** — la propuesta cotejada contra el monorepo y al día
 
+**Demo en video:** la app en 30 segundos — [ver el video](https://kodigo-grupo-12.github.io/documentacion/video-promo/)
+
 <div style="page-break-after: always;"></div>
 
 <!-- ============================================================ -->
@@ -182,9 +184,11 @@ Tocar "Ver informes" o "Ver detalles" lanza el toast "En desarrollo" y no navega
 
 ## 8. Agente
 
-El chip del agente abre la conversación con preguntas de ejemplo. Al enviar una, queda sin respuesta visible. Expo Go.
+El chip del agente abre la conversación con preguntas de ejemplo. Al enviar una, el agente responde con datos del libro: a la pregunta "¿En qué día gasté más en Comida y bebida?" contesta con el día (15 de agosto de 2026), el rango consultado, las 174 transacciones consideradas y las tres más grandes de ese día.
 
-![agente](assets/auditoria-ui/capturas/agente-collage.png)
+![agente con respuesta](assets/auditoria-ui/capturas/agente-respuesta-ejemplo.png)
+
+Observación: la respuesta llega como texto plano y el Markdown no se renderiza: las negritas se muestran con sus asteriscos ("**512.90**") y la lista numerada sale como líneas sueltas. Falta el paso de renderizado en la burbuja de respuesta.
 
 ## 9. Deudas y préstamos
 
