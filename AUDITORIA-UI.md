@@ -45,7 +45,7 @@
 1. **La aplicación y sus enlaces** — qué es Cuéntame, cómo está construida y dónde verla en vivo
 2. **Resumen ejecutivo** — introducción, descripción del problema, justificación e importancia, objetivos y alcances y límites
 3. **Demostración de la aplicación** — el flujo completo en pantalla, de la entrada y onboarding a la navegación inferior
-4. **Apéndice: las skills detrás de este recorrido** — qué skills construimos y cómo dirigieron al agente
+4. **Apéndice: las skills que usamos durante el desarrollo** — qué skills construimos y cómo dirigieron al agente
 
 <div align="center">
 
@@ -317,11 +317,16 @@ Perfil de la sesión y los seis acordeones: Mis carteras, Deudas y préstamos, C
 
 Los cuatro destinos del tab bar (Inicio, Transacciones, Agente, Cuenta) más el botón central "+", que abre el formulario de transacción. El tab bar es visible en todas las capturas anteriores; las capturas dedicadas a Inicio, Transacciones y Agente eran copias de esas pantallas y se quitaron.
 
-## 4. Apéndice: las skills detrás de este recorrido
+## 4. Apéndice: las skills que usamos durante el desarrollo
 
-Este recorrido salió del mismo flujo con skills con el que se construyó toda la app. Las skills viven en nuestro fork [robert-flo/skills](https://github.com/robert-flo/skills) (fork de [mattpocock/skills](https://github.com/mattpocock/skills)) y se instalan en `~/.agents/skills/`, de donde las descubre cualquier agente (Cursor, Antigravity, Claude Code).
+Toda la app se construyó con un flujo basado en skills. Viven en nuestro fork [robert-flo/skills](https://github.com/robert-flo/skills), que parte de [mattpocock/skills](https://github.com/mattpocock/skills), y se instalan en `~/.agents/skills/`. Desde ahí las descubre cualquier agente: Cursor, Antigravity o Claude Code.
 
-Cuatro son de fabricación propia, con el prefijo `ro-`: `ro-lanzar-trio`, `ro-show-me`, `ro-restate-goals` y `ro-post-session-review`. Sobre una de upstream también metimos mano: en `setup-matt-pocock-skills` corregimos la etiqueta del rol `ready-for-human` a `ready-to-merge`. Y el fork no es solo copiar: tiene convención de nombres documentada en FORK.md y sincronización automática contra upstream con systemd. Cada `SKILL.md` sigue el estándar Agent Skills: front matter con nombre y descripción semántica (cuándo usar la skill y cuándo no), instrucciones por pasos y recursos adicionales (plantillas, scripts, checklists).
+Cuatro las hicimos nosotros y llevan el prefijo `ro-`: `ro-lanzar-trio`, `ro-show-me`, `ro-restate-goals` y `ro-post-session-review`. También modificamos una de upstream: en `setup-matt-pocock-skills` cambiamos la etiqueta del rol `ready-for-human` por `ready-to-merge`. El fork, además, no es una simple copia. Tiene una convención de nombres documentada en FORK.md y se sincroniza solo con upstream mediante systemd.
 
-Las que dirigieron Cuéntame fueron `grill-with-docs` (con `grilling` y `domain-modeling`), `to-spec`, `to-tickets` y `setup-ts-deep-modules`; para la parte de UI móvil, `cwb-mobile-ui` y `theming` de Code With Beto. No son decoración: cambian cómo trabaja el agente. Con `grill-with-docs` no implementa nada hasta cerrar las decisiones con el dueño; así se fijaron, por ejemplo, el modal a pantalla completa del botón + (T006) y la lista congelada de 14 categorías (T007). Con `to-spec` y `to-tickets` cada grill termina en issues con criterio de listo y la implementación va ticket por ticket, con revisión humana antes del merge. El rastro completo quedó en el repositorio: los 19 ADRs de `docs/adr/`, los specs e issues de cada tarea y los prompts reales en `docs/evidencia-ia/prompts/` del monorepo.
+Cada `SKILL.md` sigue el estándar Agent Skills. Lleva un front matter con el nombre y una descripción que explica cuándo usar la skill y cuándo no, instrucciones paso a paso y recursos extra como plantillas, scripts y checklists.
 
+Para desarrollar Cuéntame usamos `grill-with-docs` (junto con `grilling` y `domain-modeling`), `to-spec`, `to-tickets` y `setup-ts-deep-modules`. Para la UI móvil, `cwb-mobile-ui` y `theming` de Code With Beto.
+
+No están de adorno: cambian la forma en que trabaja el agente. Con `grill-with-docs`, el agente no implementa nada hasta cerrar las decisiones con el dueño del producto. Así quedaron definidos, por ejemplo, el modal a pantalla completa del botón + (T006) y la lista congelada de 14 categorías (T007). Con `to-spec` y `to-tickets`, cada sesión de grill termina en issues con su criterio de listo, y la implementación avanza ticket por ticket, con revisión humana antes del merge.
+
+Todo el rastro quedó en el repositorio: los 19 ADRs de `docs/adr/`, los specs e issues de cada tarea y los prompts reales en `docs/evidencia-ia/prompts/` del monorepo.
