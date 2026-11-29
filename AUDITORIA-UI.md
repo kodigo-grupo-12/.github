@@ -18,7 +18,7 @@
 
 <h1>Cuéntame app</h1>
 <h3>Aplicación de finanzas personales con agente de IA</h3>
-<p><strong>Informe de entrega: auditoría de UI y recorrido de la aplicación</strong></p>
+<p><strong>Informe de entrega: demostración de la aplicación y su flujo de uso</strong></p>
 
 &nbsp;
 
@@ -44,10 +44,10 @@ Corre en el navegador · datos de demo · sin instalar nada</p>
 <!-- ============================================================ -->
 ## Índice
 
-1. **La aplicación y sus enlaces** — qué es, cómo está construida y dónde verla en vivo
-2. **Recorrido pantalla por pantalla** — entrada y onboarding, login y bienvenida, Inicio, Transacciones, editor de transacción, carteras y categorías, informes, Agente, deudas y préstamos, Cuenta y navegación inferior
-3. **Apéndice: las skills detrás de este recorrido** — qué skills construimos y cómo dirigieron al agente
-4. **La propuesta del proyecto** — introducción, descripción del problema, justificación e importancia, objetivos y alcances y límites
+1. **La aplicación y sus enlaces** — qué es Cuéntame, cómo está construida y dónde verla en vivo
+2. **La propuesta del proyecto** — introducción, descripción del problema, justificación e importancia, objetivos y alcances y límites
+3. **Demostración de la aplicación** — el flujo completo en pantalla, de la entrada y onboarding a la navegación inferior
+4. **Apéndice: las skills detrás de este recorrido** — qué skills construimos y cómo dirigieron al agente
 
 **Demo en video:** la app en 30 segundos — [ver el video](https://kodigo-grupo-12.github.io/documentacion/video-promo/)
 
@@ -56,7 +56,7 @@ Corre en el navegador · datos de demo · sin instalar nada</p>
 <!-- ============================================================ -->
 <!-- 1. LA APLICACIÓN Y SUS ENLACES                               -->
 <!-- ============================================================ -->
-## La aplicación y sus enlaces
+## 1. La aplicación y sus enlaces
 
 **Cuéntame** es una app de finanzas personales para llevar el control del dinero propio: registra ingresos, gastos, préstamos y deudas, guarda cada movimiento en Firebase y mantiene el saldo al día con sincronización en tiempo real entre dispositivos. Está construida con **Expo** (React Native y TypeScript) sobre una sola base de código que corre en Android y en la web; el ingreso es con cuenta de Google y el libro vive en **Cloud Firestore**, con persistencia y datos que se reflejan al instante en cada dispositivo. Un **agente conversacional**, alimentado por Gemini a través de Firebase AI Logic, consulta el libro en tiempo real y responde preguntas sobre las transacciones.
 
@@ -108,124 +108,7 @@ Cada pantalla aparece una sola vez: al limpiar el manual se detectó que buena p
 
 Las observaciones marcadas "Expo Go" hay que confirmarlas en el dispositivo nativo: la web es solo una de las tres metas (nativo, Android, web).
 
-## 1. Entrada y onboarding
-
-Splash y seis pasos de onboarding, en el orden del carrusel: Presentación, Gastos por mes, Balance de todo, Metas de ahorro, Agente y Privacidad. Textos legibles, ritmo correcto, nada cortado. Controles: botón SALTAR en todos los pasos, y "INICIAR SESIÓN". El salto funciona y lleva directo a login.
-
-![Carrusel de onboarding: splash, Presentación, Gastos por mes, Balance de todo, Metas de ahorro, Agente y Privacidad](assets/auditoria-ui/capturas/onboarding-collage.png)
-
-## 2. Login y bienvenida
-
-Botón "Continuar con Google" claro y centrado. Tras el popup de Auth, la app aterriza en la pantalla de bienvenida, que ofrece empezar con datos vacíos o con datos de ejemplo.
-
-![login y bienvenida](assets/auditoria-ui/capturas/login-bienvenida-collage.png)
-
-Observación: entre el cierre del popup y el primer contenido hay una espera sin indicador de carga (web). Verificar en Expo Go si aparece el spinner nativo.
-
-## 3. Inicio
-
-Resumen del mes, totales, desglose por categoría, transacciones recientes y accesos rápidos.
-
-En el collage, de izquierda a derecha: la pantalla base, el toggle "Ocultar montos" activo y el cambio Mes / Semana:
-
-![inicio](assets/auditoria-ui/capturas/inicio-collage.png)
-
-### 3.1 Montos ocultos
-
-El toggle "Ocultar montos" oculta seguro, carteras y delta, pero deja el Balance total visible (segunda pantalla del collage), re-verificado el 29 nov en el build corregido. Expo Go.
-
-### 3.2 Toggle Mes / Semana
-
-Ambos estados se pintan bien y los totales cambian de ventana (tercera pantalla del collage).
-
-### 3.3 Desglose por categoría
-
-El desglose con barras es correcto; la separación entre monto y porcentaje quedó corregida y fusionada (PR #169):
-
-En el collage, a la izquierda el estado original con el porcentaje pegado al monto y a la derecha el corregido:
-
-![desglose antes y despues](assets/auditoria-ui/capturas/desglose-antes-despues-collage.png)
-
-La lista de transacciones recientes usa rojo para gastos y verde para ingresos; el editor ahora coincide en el gasto (corregido y fusionado en el PR #169).
-
-
-## 4. Transacciones
-
-Lista del día con filtros, calendario semanal y selector de cartera.
-
-En el collage: a la izquierda la lista del día con su saldo y el filtro de cartera; a la derecha el modal "Seleccionar cartera" con el total y las carteras incluidas:
-
-![transacciones](assets/auditoria-ui/capturas/transacciones-collage.png)
-
-Sin captura válida: la ayuda "?" y el avance de día con "»»". En el recorrido, esos toques lanzaban el toast "En desarrollo" y devolvían la misma vista, así que las capturas correspondientes eran repeticiones y se quitaron. Pendiente en Expo Go.
-
-### 4.1 Calendario y día seleccionado
-
-El calendario marca con puntos los días con movimientos, pero solo muestra la semana corriente: los días con movimientos de semanas anteriores no se alcanzan tocando.
-
-![calendario y dia 23](assets/auditoria-ui/capturas/calendario-collage.png)
-
-### 4.2 Selector de cartera
-
-Modal con el total y las carteras incluidas (a la derecha del collage de arriba). El formato unificado del saldo negativo quedó corregido y fusionado (PR #169); la captura es anterior a esa corrección.
-
-## 5. Editor y formulario de transacción
-
-El modal de edición carga categoría, cartera, nota y fecha de la transacción. En el formulario nuevo, los campos obligatorios quedan claros. El botón "Guardar" es grande y alcanzable con el pulgar.
-
-![editor de transaccion](assets/auditoria-ui/capturas/editor-transaccion-collage.png)
-
-El color del monto quedó corregido: rojo para gasto y azul para ingreso, igual que en la lista de Inicio (PR #169); la captura es anterior a la corrección.
-
-## 6. Carteras y categorías
-
-Formulario de nueva cartera y pantalla de categorías (pestaña GASTO con sus categorías sembradas).
-
-![cartera nueva y categorias](assets/auditoria-ui/capturas/carteras-categorias-collage.png)
-
-Sin captura válida: el formulario de nueva categoría y la lista de carteras fuera de Cuenta (la lista de carteras vive en Cuenta > Mis carteras, sección 10).
-
-## 7. Informes
-
-Tocar "Ver informes" o "Ver detalles" lanza el toast "En desarrollo" y no navega a ninguna pantalla. Los accesos a Transacciones desde Inicio sí navegan. Captura del toast:
-
-![toast ver informes](assets/auditoria-ui/capturas/pantalla0120-informes-toast.png)
-
-## 8. Agente
-
-El chip del agente abre la conversación con preguntas de ejemplo. Al enviar una, el agente responde con datos del libro: a la pregunta "¿En qué día gasté más en Comida y bebida?" contesta con el día (15 de agosto de 2026), el rango consultado, las 174 transacciones consideradas y las tres más grandes de ese día.
-
-![agente con respuesta](assets/auditoria-ui/capturas/agente-respuesta-ejemplo.png)
-
-Observación: la respuesta llega como texto plano y el Markdown no se renderiza: las negritas se muestran con sus asteriscos ("**512.90**") y la lista numerada sale como líneas sueltas. Falta el paso de renderizado en la burbuja de respuesta.
-
-## 9. Deudas y préstamos
-
-Con el historial de ejemplo cargado, la pantalla muestra los totales "Me deben $ 60.00" y "Debo $ 515.00" y tres compromisos: el préstamo a Diego (cuota 3 de 4, vence 5 dic), el préstamo de Brenda (vence 17 dic) y la compra a cuotas de Tienda El Roble (cuota 2 de 12, vence 15 dic). El detalle de Diego abre con monto, abonado y pendiente, el calendario de cuotas (dos pagadas de cuatro), la próxima cuota y los abonos ya registrados. Sin datos de ejemplo ("Empezar de cero"), la pantalla vuelve al texto guía "Anotalos desde el + con «Deuda/Préstamo»".
-
-En el collage: a la izquierda la lista de compromisos con los totales "Me deben $ 60.00" y "Debo $ 515.00"; a la derecha el detalle de Diego:
-
-![deudas y prestamos con datos de ejemplo](assets/auditoria-ui/capturas/deudas-ejemplo-collage.png)
-
-## 10. Cuenta
-
-Perfil de la sesión y los seis acordeones: Mis carteras, Deudas y préstamos, Categorías, Soporte, Configuraciones y Acerca. Todos abren y cierran bien; el contenido coincide con lo esperado.
-
-![cuenta](assets/auditoria-ui/capturas/cuenta-collage.png)
-
-## 11. Navegación inferior
-
-Los cuatro destinos del tab bar (Inicio, Transacciones, Agente, Cuenta) más el botón central "+", que abre el formulario de transacción. El tab bar es visible en todas las capturas anteriores; las capturas dedicadas a Inicio, Transacciones y Agente eran copias de esas pantallas y se quitaron.
-
-## Apéndice: las skills detrás de este recorrido
-
-Este recorrido salió del mismo flujo con skills con el que se construyó toda la app. Las skills viven en nuestro fork [robert-flo/skills](https://github.com/robert-flo/skills) (fork de [mattpocock/skills](https://github.com/mattpocock/skills)) y se instalan en `~/.agents/skills/`, de donde las descubre cualquier agente (Cursor, Antigravity, Claude Code).
-
-Cuatro son de fabricación propia, con el prefijo `ro-`: `ro-lanzar-trio`, `ro-show-me`, `ro-restate-goals` y `ro-post-session-review`. Sobre una de upstream también metimos mano: en `setup-matt-pocock-skills` corregimos la etiqueta del rol `ready-for-human` a `ready-to-merge`. Y el fork no es solo copiar: tiene convención de nombres documentada en FORK.md y sincronización automática contra upstream con systemd. Cada `SKILL.md` sigue el estándar Agent Skills: front matter con nombre y descripción semántica (cuándo usar la skill y cuándo no), instrucciones por pasos y recursos adicionales (plantillas, scripts, checklists).
-
-Las que dirigieron Cuéntame fueron `grill-with-docs` (con `grilling` y `domain-modeling`), `to-spec`, `to-tickets` y `setup-ts-deep-modules`; para la parte de UI móvil, `cwb-mobile-ui` y `theming` de Code With Beto. No son decoración: cambian cómo trabaja el agente. Con `grill-with-docs` no implementa nada hasta cerrar las decisiones con el dueño; así se fijaron, por ejemplo, el modal a pantalla completa del botón + (T006) y la lista congelada de 14 categorías (T007). Con `to-spec` y `to-tickets` cada grill termina en issues con criterio de listo y la implementación va ticket por ticket, con revisión humana antes del merge. El rastro completo quedó en el repositorio: los 19 ADRs de `docs/adr/`, los specs e issues de cada tarea y los prompts reales en `docs/evidencia-ia/prompts/` del monorepo.
-
-## La propuesta del proyecto
+## 2. La propuesta del proyecto
 
 ### 1. Introducción
 
@@ -317,3 +200,124 @@ Desarrollar una aplicación de demostración para el control de finanzas persona
 - Soporte multiusuario, roles/permisos o gestión de múltiples cuentas de usuario.
 - Almacenamiento persistido del saldo calculado o persistencia del historial de conversación del agente entre sesiones, así como creación, edición o eliminación de movimientos desde el chat.
 - Asesoría financiera, legal o fiscal certificada, o contabilidad formal.
+## 3. Demostración de la aplicación
+
+Once pantallas siguen el flujo real de uso, de la primera apertura al cierre de sesión; cada una con su captura y una explicación breve de qué hace y por qué está así.
+
+### 3.1 Entrada y onboarding
+
+Splash y seis pasos de onboarding, en el orden del carrusel: Presentación, Gastos por mes, Balance de todo, Metas de ahorro, Agente y Privacidad. Textos legibles, ritmo correcto, nada cortado. Controles: botón SALTAR en todos los pasos, y "INICIAR SESIÓN". El salto funciona y lleva directo a login.
+
+![Carrusel de onboarding: splash, Presentación, Gastos por mes, Balance de todo, Metas de ahorro, Agente y Privacidad](assets/auditoria-ui/capturas/onboarding-collage.png)
+
+### 3.2 Login y bienvenida
+
+Botón "Continuar con Google" claro y centrado. Tras el popup de Auth, la app aterriza en la pantalla de bienvenida, que ofrece empezar con datos vacíos o con datos de ejemplo.
+
+![login y bienvenida](assets/auditoria-ui/capturas/login-bienvenida-collage.png)
+
+Observación: entre el cierre del popup y el primer contenido hay una espera sin indicador de carga (web). Verificar en Expo Go si aparece el spinner nativo.
+
+### 3.3 Inicio
+
+Resumen del mes, totales, desglose por categoría, transacciones recientes y accesos rápidos.
+
+En el collage, de izquierda a derecha: la pantalla base, el toggle "Ocultar montos" activo y el cambio Mes / Semana:
+
+![inicio](assets/auditoria-ui/capturas/inicio-collage.png)
+
+### 3.1 Montos ocultos
+
+El toggle "Ocultar montos" oculta seguro, carteras y delta, pero deja el Balance total visible (segunda pantalla del collage), re-verificado el 29 nov en el build corregido. Expo Go.
+
+### 3.2 Toggle Mes / Semana
+
+Ambos estados se pintan bien y los totales cambian de ventana (tercera pantalla del collage).
+
+### 3.3 Desglose por categoría
+
+El desglose con barras es correcto; la separación entre monto y porcentaje quedó corregida y fusionada (PR #169):
+
+En el collage, a la izquierda el estado original con el porcentaje pegado al monto y a la derecha el corregido:
+
+![desglose antes y despues](assets/auditoria-ui/capturas/desglose-antes-despues-collage.png)
+
+La lista de transacciones recientes usa rojo para gastos y verde para ingresos; el editor ahora coincide en el gasto (corregido y fusionado en el PR #169).
+
+
+### 3.4 Transacciones
+
+Lista del día con filtros, calendario semanal y selector de cartera.
+
+En el collage: a la izquierda la lista del día con su saldo y el filtro de cartera; a la derecha el modal "Seleccionar cartera" con el total y las carteras incluidas:
+
+![transacciones](assets/auditoria-ui/capturas/transacciones-collage.png)
+
+Sin captura válida: la ayuda "?" y el avance de día con "»»". En el recorrido, esos toques lanzaban el toast "En desarrollo" y devolvían la misma vista, así que las capturas correspondientes eran repeticiones y se quitaron. Pendiente en Expo Go.
+
+### 4.1 Calendario y día seleccionado
+
+El calendario marca con puntos los días con movimientos, pero solo muestra la semana corriente: los días con movimientos de semanas anteriores no se alcanzan tocando.
+
+![calendario y dia 23](assets/auditoria-ui/capturas/calendario-collage.png)
+
+### 4.2 Selector de cartera
+
+Modal con el total y las carteras incluidas (a la derecha del collage de arriba). El formato unificado del saldo negativo quedó corregido y fusionado (PR #169); la captura es anterior a esa corrección.
+
+### 3.5 Editor y formulario de transacción
+
+El modal de edición carga categoría, cartera, nota y fecha de la transacción. En el formulario nuevo, los campos obligatorios quedan claros. El botón "Guardar" es grande y alcanzable con el pulgar.
+
+![editor de transaccion](assets/auditoria-ui/capturas/editor-transaccion-collage.png)
+
+El color del monto quedó corregido: rojo para gasto y azul para ingreso, igual que en la lista de Inicio (PR #169); la captura es anterior a la corrección.
+
+### 3.6 Carteras y categorías
+
+Formulario de nueva cartera y pantalla de categorías (pestaña GASTO con sus categorías sembradas).
+
+![cartera nueva y categorias](assets/auditoria-ui/capturas/carteras-categorias-collage.png)
+
+Sin captura válida: el formulario de nueva categoría y la lista de carteras fuera de Cuenta (la lista de carteras vive en Cuenta > Mis carteras, sección 3.10).
+
+### 3.7 Informes
+
+Tocar "Ver informes" o "Ver detalles" lanza el toast "En desarrollo" y no navega a ninguna pantalla. Los accesos a Transacciones desde Inicio sí navegan. Captura del toast:
+
+![toast ver informes](assets/auditoria-ui/capturas/pantalla0120-informes-toast.png)
+
+### 3.8 Agente
+
+El chip del agente abre la conversación con preguntas de ejemplo. Al enviar una, el agente responde con datos del libro: a la pregunta "¿En qué día gasté más en Comida y bebida?" contesta con el día (15 de agosto de 2026), el rango consultado, las 174 transacciones consideradas y las tres más grandes de ese día.
+
+![agente con respuesta](assets/auditoria-ui/capturas/agente-respuesta-ejemplo.png)
+
+Observación: la respuesta llega como texto plano y el Markdown no se renderiza: las negritas se muestran con sus asteriscos ("**512.90**") y la lista numerada sale como líneas sueltas. Falta el paso de renderizado en la burbuja de respuesta.
+
+### 3.9 Deudas y préstamos
+
+Con el historial de ejemplo cargado, la pantalla muestra los totales "Me deben $ 60.00" y "Debo $ 515.00" y tres compromisos: el préstamo a Diego (cuota 3 de 4, vence 5 dic), el préstamo de Brenda (vence 17 dic) y la compra a cuotas de Tienda El Roble (cuota 2 de 12, vence 15 dic). El detalle de Diego abre con monto, abonado y pendiente, el calendario de cuotas (dos pagadas de cuatro), la próxima cuota y los abonos ya registrados. Sin datos de ejemplo ("Empezar de cero"), la pantalla vuelve al texto guía "Anotalos desde el + con «Deuda/Préstamo»".
+
+En el collage: a la izquierda la lista de compromisos con los totales "Me deben $ 60.00" y "Debo $ 515.00"; a la derecha el detalle de Diego:
+
+![deudas y prestamos con datos de ejemplo](assets/auditoria-ui/capturas/deudas-ejemplo-collage.png)
+
+### 3.10 Cuenta
+
+Perfil de la sesión y los seis acordeones: Mis carteras, Deudas y préstamos, Categorías, Soporte, Configuraciones y Acerca. Todos abren y cierran bien; el contenido coincide con lo esperado.
+
+![cuenta](assets/auditoria-ui/capturas/cuenta-collage.png)
+
+### 3.11 Navegación inferior
+
+Los cuatro destinos del tab bar (Inicio, Transacciones, Agente, Cuenta) más el botón central "+", que abre el formulario de transacción. El tab bar es visible en todas las capturas anteriores; las capturas dedicadas a Inicio, Transacciones y Agente eran copias de esas pantallas y se quitaron.
+
+## 4. Apéndice: las skills detrás de este recorrido
+
+Este recorrido salió del mismo flujo con skills con el que se construyó toda la app. Las skills viven en nuestro fork [robert-flo/skills](https://github.com/robert-flo/skills) (fork de [mattpocock/skills](https://github.com/mattpocock/skills)) y se instalan en `~/.agents/skills/`, de donde las descubre cualquier agente (Cursor, Antigravity, Claude Code).
+
+Cuatro son de fabricación propia, con el prefijo `ro-`: `ro-lanzar-trio`, `ro-show-me`, `ro-restate-goals` y `ro-post-session-review`. Sobre una de upstream también metimos mano: en `setup-matt-pocock-skills` corregimos la etiqueta del rol `ready-for-human` a `ready-to-merge`. Y el fork no es solo copiar: tiene convención de nombres documentada en FORK.md y sincronización automática contra upstream con systemd. Cada `SKILL.md` sigue el estándar Agent Skills: front matter con nombre y descripción semántica (cuándo usar la skill y cuándo no), instrucciones por pasos y recursos adicionales (plantillas, scripts, checklists).
+
+Las que dirigieron Cuéntame fueron `grill-with-docs` (con `grilling` y `domain-modeling`), `to-spec`, `to-tickets` y `setup-ts-deep-modules`; para la parte de UI móvil, `cwb-mobile-ui` y `theming` de Code With Beto. No son decoración: cambian cómo trabaja el agente. Con `grill-with-docs` no implementa nada hasta cerrar las decisiones con el dueño; así se fijaron, por ejemplo, el modal a pantalla completa del botón + (T006) y la lista congelada de 14 categorías (T007). Con `to-spec` y `to-tickets` cada grill termina en issues con criterio de listo y la implementación va ticket por ticket, con revisión humana antes del merge. El rastro completo quedó en el repositorio: los 19 ADRs de `docs/adr/`, los specs e issues de cada tarea y los prompts reales en `docs/evidencia-ia/prompts/` del monorepo.
+
