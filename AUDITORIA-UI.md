@@ -47,11 +47,7 @@ Corre en el navegador · datos de demo · sin instalar nada</p>
 1. **La aplicación y sus enlaces** — qué es, cómo está construida y dónde verla en vivo
 2. **Recorrido pantalla por pantalla** — entrada y onboarding, login y bienvenida, Inicio, Transacciones, editor de transacción, carteras y categorías, informes, Agente, deudas y préstamos, Cuenta y navegación inferior
 3. **Apéndice: las skills detrás de este recorrido** — qué skills construimos y cómo dirigieron al agente
-4. **La propuesta: introducción** — el enfoque del proyecto tal como quedó, ya al día con el monorepo
-5. **La propuesta: descripción del problema** — contexto, el problema por solucionar y la situación actual
-6. **La propuesta: justificación e importancia** — relevancia práctica y técnica, e impacto esperado
-7. **La propuesta: objetivos** — el objetivo general y los específicos de la entrega
-8. **La propuesta: alcances y límites** — qué incluye esta versión y qué queda fuera
+4. **La propuesta del proyecto** — introducción, descripción del problema, justificación e importancia, objetivos y alcances y límites
 
 **Demo en video:** la app en 30 segundos — [ver el video](https://kodigo-grupo-12.github.io/documentacion/video-promo/)
 
@@ -229,7 +225,9 @@ Cuatro son de fabricación propia, con el prefijo `ro-`: `ro-lanzar-trio`, `ro-s
 
 Las que dirigieron Cuéntame fueron `grill-with-docs` (con `grilling` y `domain-modeling`), `to-spec`, `to-tickets` y `setup-ts-deep-modules`; para la parte de UI móvil, `cwb-mobile-ui` y `theming` de Code With Beto. No son decoración: cambian cómo trabaja el agente. Con `grill-with-docs` no implementa nada hasta cerrar las decisiones con el dueño; así se fijaron, por ejemplo, el modal a pantalla completa del botón + (T006) y la lista congelada de 14 categorías (T007). Con `to-spec` y `to-tickets` cada grill termina en issues con criterio de listo y la implementación va ticket por ticket, con revisión humana antes del merge. El rastro completo quedó en el repositorio: los 19 ADRs de `docs/adr/`, los specs e issues de cada tarea y los prompts reales en `docs/evidencia-ia/prompts/` del monorepo.
 
-## La propuesta: introducción
+## La propuesta del proyecto
+
+### 1. Introducción
 
 **Enfoque del proyecto:** aplicación con **Expo** para **Android** y **web** de control financiero personal (demo), integrada con un agente conversacional con **Gemini** (vía Firebase AI Logic) de solo lectura: consulta, suma y compara movimientos; no crea ni modifica movimientos ni registra gastos por chat.
 
@@ -254,15 +252,15 @@ El agente consulta el libro en lugar de escribirlo: lee movimientos, los suma y 
 
 Combinar la aplicación con el agente aporta preguntas en lenguaje natural sobre datos reales del libro, sin que la persona tenga que buscar las cifras a mano.
 
-## La propuesta: descripción del problema
+### 2. Descripción del problema
 
-### Actividad principal y contexto de aplicación
+#### 2.1 Actividad principal y contexto de aplicación
 
 El dominio de esta entrega son las finanzas personales cotidianas. Una persona registra sus ingresos y sus gastos en un libro de movimientos: cada movimiento lleva un monto en dólares (USD) siempre mayor que cero, una categoría y una fecha. Las categorías separan los movimientos de ingreso de los de gasto y permiten ver en qué se concentra el dinero. Con ese registro, la persona consulta su saldo, que se calcula al mostrarse como la suma de los ingresos menos la suma de los gastos y no se guarda en ninguna parte. Esa cifra al día es la base para tomar decisiones diarias: saber qué entra, qué sale y dónde ajustar antes de que el mes se le pase.
 
 La entrega es una demo con una sola aplicación Expo para Android y web, sobre una cuenta de demostración, sin integración con bancos ni soporte para varias personas.
 
-### ¿Cuál es el problema por solucionar?
+#### 2.2 ¿Cuál es el problema por solucionar?
 
 Mantener un control constante cuesta porque el hábito compite con la rutina: los movimientos ocurren a cualquier hora, se acumulan durante días y la persona solo los recuerda cuando revisa la cuenta. Sin un lugar único y rápido donde anotarlos, la intención de llevar el control se pierde entre otras tareas.
 
@@ -272,48 +270,48 @@ El agente conversacional aporta justo lo que falta: la persona escribe su pregun
 
 El alcance de la demo es acotado: una sola cuenta en Expo para Android y web, sin integración bancaria y sin multiusuario.
 
-### Situación actual
+#### 2.3 Situación actual
 
 Hoy el control de gastos e ingresos se lleva de forma manual e irregular. La persona confía en su memoria para recordar cuánto gastó, guarda recibos y boletas sueltos en el bolsillo o en el teléfono, anota cifras en notas rápidas y, cuando se organiza, arma hojas de cálculo donde debe escribir cada movimiento a mano y mantener las fórmulas al día. Ninguno de esos métodos ofrece una vista confiable del saldo en el momento en que se necesita.
 
 Las aplicaciones sin asistente mejoran el registro, pero presentan limitaciones concretas. Exigen un proceso lento y repetitivo para anotar cada movimiento; los resúmenes se limitan a listas o gráficos que no explican de dónde sale cada cifra; y la persona queda sola para interpretar sus datos, sin poder preguntar en lenguaje natural. Cuando la duda aparece, vuelve a la memoria, a los recibos sueltos o a la hoja de cálculo, y el control se interrumpe otra vez.
 
-## La propuesta: justificación e importancia
+### 3. Justificación e importancia
 
-### Relevancia práctica
+#### Relevancia práctica
 
 Llevar un control cotidiano del dinero falla cuando el registro es lento o las cifras quedan dispersas entre notas, boletas sueltas y hojas de cálculo. Una aplicación de control financiero personal (llamada provisionalmente Cuéntame en esta etapa) centraliza los ingresos y gastos en un libro de movimientos en dólares (USD) con montos mayores que cero, categoría y fecha, calculando el saldo al mostrarlo como ingresos menos gastos. Al reunir la gestión directa de ingresos, gastos y categorías con un chat en lenguaje natural, la persona puede revisar sus movimientos, sumar cifras y comparar categorías sin armar resúmenes a mano. El chat se mantiene de solo lectura y sin historial persistente entre sesiones para no alterar el libro desde la conversación ni mezclar consultas pasadas con el estado actual.
 
-### Relevancia técnica
+#### Relevancia técnica
 
 Desde el punto de vista técnico, la entrega integra una única aplicación con **Expo** para **Android** y **web** con datos de ejemplo opcionales, conectada con un agente conversacional con **Gemini** (vía Firebase AI Logic) con límites claros de responsabilidad. Separar la escritura del libro (en las áreas de ingresos y gastos) de la consulta conversacional evita acciones no deseadas desde el chat y facilita validar el comportamiento de la demo. Construir esta solución dentro de un flujo documentado con propuesta, PRD y decisiones de arquitectura (ADRs) permite mantener coherencia entre el alcance acordado y la implementación, sin añadir complejidad innecesaria como conexión bancaria directa o soporte multiusuario en esta versión.
 
-### Impacto esperado
+#### Impacto esperado
 
 El resultado esperado es reducir la fricción del control financiero diario y dar mayor visibilidad sobre en qué entra y en qué sale el dinero. Al poder consultar el libro con preguntas directas y ver el saldo actualizado al instante, la persona gana claridad para detectar concentraciones de gasto y ajustar decisiones cotidianas a tiempo.
 
-## La propuesta: objetivos
+### 4. Objetivos
 
-### Objetivo general
+#### Objetivo general
 
 Desarrollar una aplicación de demostración para el control de finanzas personales cotidianas (llamada provisionalmente Cuéntame en esta etapa) en Expo para Android y web, que permita registrar y consultar movimientos en USD y categorías, calcular el saldo al vuelo a partir de ingresos y gastos e integrar un agente conversacional (Gemini, vía Firebase AI Logic) de solo lectura y sin historial persistente entre sesiones.
 
-### Objetivos específicos
+#### Objetivos específicos
 
 1. Implementar la gestión de ingresos, gastos y categorías en una única aplicación Expo para Android y web sobre una cuenta de demostración, exigiendo montos en USD mayores que cero y fecha en cada movimiento.
 2. Calcular el saldo al mostrarse como la suma de los ingresos menos la suma de los gastos sin persistirlo como dato guardado, manteniendo el alcance acotado sin integración bancaria ni soporte multiusuario.
 3. Integrar un agente conversacional (Gemini, vía Firebase AI Logic) para responder consultas sobre los movimientos y categorías del libro en lenguaje natural, restringido a operación de solo lectura y sin historial persistente entre sesiones.
 4. Documentar la arquitectura, las decisiones técnicas clave (ADRs) y la validación funcional de la demo para mantener coherencia entre el alcance definido y el comportamiento implementado.
 
-## La propuesta: alcances y límites
+### 5. Alcances y límites
 
-### Alcances del proyecto: qué sí incluirá esta versión
+#### 5.1 Alcances del proyecto
 
 - **Aplicación demo (Expo para Android y web):** registro y consulta de ingresos, gastos y categorías, con montos en USD mayores que cero y fecha obligatoria por movimiento, calculando el saldo al mostrarlo (`ingresos - gastos`) sin guardarlo persistido.
 - **Agente conversacional (Gemini, vía Firebase AI Logic):** chat en lenguaje natural para consultar movimientos y categorías del libro en modo de **solo lectura** y **sin historial persistente entre sesiones**.
 - **Documentación y arquitectura:** decisiones técnicas registradas en ADRs, guías de uso e instalación y documentación de validación funcional alineada con el alcance definido.
 
-### Límites del proyecto: qué queda fuera de alcance explícitamente
+#### 5.2 Límites del proyecto
 
 - Integración directa con APIs bancarias reales, cuentas bancarias en producción o pasarelas de pago.
 - Soporte multiusuario, roles/permisos o gestión de múltiples cuentas de usuario.
