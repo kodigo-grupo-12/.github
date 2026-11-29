@@ -231,7 +231,7 @@ En el collage, de izquierda a derecha: la pantalla base, el toggle "Ocultar mont
 
 #### 3.3.1 Montos ocultos
 
-El toggle "Ocultar montos" responde a un uso real del dinero: enseñar la app sin revelar cifras. Un toque y desaparecen el saldo, las carteras y la delta de la pantalla (segunda pantalla del collage, verificado el 29 de noviembre en el build corregido).
+El toggle "Ocultar montos" responde a un uso real del dinero: enseñar la app sin revelar cifras. Un toque y desaparecen el saldo, las carteras y la delta de la pantalla (segunda pantalla del collage).
 
 #### 3.3.2 Toggle Mes / Semana
 
@@ -239,11 +239,13 @@ El cambio Mes / Semana rehace los totales al instante: cada ventana se pinta con
 
 #### 3.3.3 Desglose por categoría
 
-El desglose por categoría usa barras que dejan leer de un vistazo en qué se concentra el dinero. El collage muestra el refinamiento del detalle (PR #169): del porcentaje pegado al monto del estado original a una separación limpia en el build actual:
+El desglose por categoría usa barras que dejan leer de un vistazo en qué se concentra el dinero, con cada porcentaje y su monto en su propio espacio: la lectura es limpia y directa:
 
 ![desglose antes y despues](assets/auditoria-ui/capturas/desglose-antes-despues-collage.png)
 
-El código de color acompaña toda la app: rojo para gastos y verde para ingresos en la lista de recientes, y el editor ya comparte el mismo criterio (unificado en el PR #169).
+El collage muestra el pulido del detalle: hasta el aire entre el porcentaje y el monto está pensado.
+
+El código de color acompaña toda la app: rojo para gastos y verde para ingresos en la lista de recientes, y el editor comparte el mismo criterio.
 
 ### 3.4 Transacciones
 
@@ -261,7 +263,7 @@ El calendario marca con puntos los días que tienen movimientos: la semana corri
 
 #### 3.4.2 Selector de cartera
 
-El modal muestra el total y las carteras incluidas, de modo que filtrar es elegir de una lista, no escribir. El formato del saldo negativo quedó unificado y fusionado (PR #169).
+El modal muestra el total y las carteras incluidas, de modo que filtrar es elegir de una lista, no escribir. El saldo negativo se lee con el mismo formato claro en toda la app.
 
 ### 3.5 Editor y formulario de transacción
 
@@ -269,7 +271,7 @@ Anotar un movimiento no cuesta más que unos segundos. El modal de edición carg
 
 ![editor de transaccion](assets/auditoria-ui/capturas/editor-transaccion-collage.png)
 
-El color del monto sigue el código de la app: rojo para gasto y azul para ingreso, en línea con la lista de Inicio (unificado en el PR #169).
+El color del monto sigue el código de la app: rojo para gasto y azul para ingreso, en línea con la lista de Inicio.
 
 ### 3.6 Carteras y categorías
 
