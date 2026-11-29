@@ -73,13 +73,13 @@
 
 **Cuéntame** es una app de finanzas personales para llevar el control del dinero propio: registra ingresos, gastos, préstamos y deudas, guarda cada movimiento en Firebase y mantiene el saldo al día con sincronización en tiempo real entre dispositivos. Está construida con **Expo** (React Native y TypeScript) sobre una sola base de código que corre en Android y en la web; el ingreso es con cuenta de Google y el libro vive en **Cloud Firestore**, con persistencia y datos que se reflejan al instante en cada dispositivo. Un **agente conversacional**, alimentado por Gemini a través de Firebase AI Logic, consulta el libro en tiempo real y responde preguntas sobre las transacciones.
 
-Sus cinco pantallas principales:
+Sus cuatro pestañas y, abierta desde el botón central +, la pantalla de nueva transacción:
 
 | Pantalla | Qué hace |
 | :--- | :--- |
 | **Inicio** | Resumen rápido del estado financiero: saldo con gráfico, desglose por categoría y cambio entre Mes y Semana. |
 | **Transacciones** | Detalle de los movimientos agrupados por fecha, con calendario para elegir el día y filtro por cartera. |
-| **Nueva transacción** | Formulario para anotar en segundos un gasto, un ingreso, un préstamo o una deuda. |
+| **Nueva transacción** | Formulario en modal a pantalla completa, que abre el botón central +, para anotar en segundos un gasto, un ingreso, un préstamo o una deuda. |
 | **Agente** | Conversación en tiempo real sobre las transacciones: el agente lee el libro y responde. |
 | **Cuenta** | Administración de carteras y categorías, configuración y sesión. |
 
