@@ -111,9 +111,11 @@ El chip del agente abre la conversación con preguntas de ejemplo. Al enviar una
 
 ## 9. Deudas y préstamos
 
-Pantalla vacía con el texto guía "Anotalos desde el + con «Deuda/Préstamo»".
+Con el historial de ejemplo cargado, la pantalla muestra los totales "Me deben $ 60.00" y "Debo $ 515.00" y tres compromisos: el préstamo a Diego (cuota 3 de 4, vence 5 dic), el préstamo de Brenda (vence 17 dic) y la compra a cuotas de Tienda El Roble (cuota 2 de 12, vence 15 dic). El detalle de Diego abre con monto, abonado y pendiente, el calendario de cuotas (dos pagadas de cuatro), la próxima cuota y los abonos ya registrados. Sin datos de ejemplo ("Empezar de cero"), la pantalla vuelve al texto guía "Anotalos desde el + con «Deuda/Préstamo»".
 
-![deudas y prestamos](assets/auditoria-ui/capturas/pantalla0103-cuenta-deudasyprestamos.png)
+![deudas con datos de ejemplo](assets/auditoria-ui/capturas/pantalla0103-deudas-ejemplo.png)
+
+![detalle del préstamo a Diego](assets/auditoria-ui/capturas/pantalla0104-compromiso-detalle.png)
 
 ## 10. Cuenta
 
