@@ -8,12 +8,12 @@ Los hallazgos marcados "Expo Go" hay que confirmarlos en el dispositivo nativo: 
 
 ## Hallazgos (resumen)
 
-1. **Montos ocultos inconsistente.** Al activar "Ocultar montos", algunas cifras siguen visibles en pantalla. Comparar `pantalla010-inicio.png` (visibles) con `pantalla071-inicio-montos-ocultos.png` (ocultos). Expo Go.
-2. **Tres formatos para el mismo saldo negativo.** El saldo -$4471.78 de Tarjeta se muestra como "$ -4471.78" en rojo en Inicio, como "-$4471.78" en gris en Mis carteras y como "-$ 4471.78" en gris en el selector de cartera. Evidencia: `pantalla010-inicio.png`, `pantalla031-carteras.png`, `pantalla077-transacciones-selector-cartera.png`. Expo Go.
+1. **Montos ocultos inconsistente.** Al activar "Ocultar montos", algunas cifras siguen visibles en pantalla. Comparar `pantalla010-inicio.png` (visibles) con `pantalla071-inicio-montos-ocultos.png` (ocultos). Re-verificado el 29 nov: el Balance total sigue visible con el ojito activo (`pantalla010-inicio-corregida.png`); el resto de cifras se oculta. Expo Go.
+2. **Tres formatos para el mismo saldo negativo.** El saldo -$4471.78 de Tarjeta se muestra como "$ -4471.78" en rojo en Inicio, como "-$4471.78" en gris en Mis carteras y como "-$ 4471.78" en gris en el selector de cartera. Evidencia: `pantalla010-inicio.png`, `pantalla031-carteras.png`, `pantalla077-transacciones-selector-cartera.png`. Corregido en `auditoria-ui-fixes` con el módulo nuevo `src/datos/dinero.ts` (`formatoSaldo`), que usan Inicio, Mis carteras y el selector; en Inicio ya se lee "-$ 3716.98" (`pantalla010-inicio-corregida.png`).
 3. **Agente sin respuesta útil.** La pregunta del agente queda enviada sin respuesta visible. Evidencia: `pantalla078-agente-respuesta.png` (pregunta enviada, conversación vacía). Expo Go.
-4. **Porcentaje pegado al monto en el desglose por categoría.** Se lee "$ 211.7933%", "$ 164.4926%", etc.: falta separación entre monto y porcentaje. Evidencia: `pantalla0111-inicio-desglose.png`.
-5. **Color del monto en el editor de transacción.** Un gasto se muestra con monto verde en el editor (`pantalla041-editar-transaccion.png`) y en rojo en la lista de Inicio (`pantalla010-inicio.png`). Criterio a unificar: gasto rojo, ingreso verde.
-6. **En web, tocar los accesos desde Inicio recarga y vuelve a Inicio.** "Transacciones", "Ver informes" y "Ver detalles" no se aprecian como navegación en el build web: varias capturas pensadas como pantallas nuevas resultaron ser Inicio otra vez. Confirmar en Expo Go si es nativo o solo de la exportación web.
+4. **Porcentaje pegado al monto en el desglose por categoría.** Se leía "$ 211.7933%", "$ 164.4926%", etc.: faltaba separación entre monto y porcentaje. Corregido en `auditoria-ui-fixes` con un margen de 8 px; ahora se lee "$ 169.69 42%" (`pantalla0111-inicio-desglose-corregida.png`).
+5. **Color del monto en el editor de transacción.** Un gasto se muestra con monto verde en el editor (`pantalla041-editar-transaccion.png`) y en rojo en la lista de Inicio (`pantalla010-inicio.png`). Corregido en `auditoria-ui-fixes`: el monto del editor usa rojo para gasto y azul para ingreso. Retomar `pantalla041-editar-transaccion.png` en la próxima pasada.
+6. **"Ver informes" y "Ver detalles" no navegan: muestran el toast "En desarrollo".** El diagnóstico anterior ("recargan Inicio") era una lectura equivocada: no hay recarga, la pantalla se queda en Inicio y aparece el toast. Evidencia: `pantalla0120-informes-toast.png`. Los accesos que sí navegan son los de Transacciones (días del gráfico y categorías del desglose). Queda abierta la decisión de producto: no hay pantalla de informes todavía.
 7. **El calendario solo muestra la semana corriente.** El día 22 (con movimientos) no se alcanza tocando; habría que avanzar semanas. Evidencia: `pantalla075-transacciones-calendario.png`, `pantalla0108-calendario-dia23.png`.
 
 ## 1. Entrada y onboarding
@@ -39,7 +39,7 @@ Resumen del mes, totales, desglose por categoría, transacciones recientes y acc
 
 ### 3.1 Montos ocultos
 
-El toggle "Ocultar montos" funciona, pero deja cifras visibles en algunos bloques (hallazgo 1).
+El toggle "Ocultar montos" oculta seguro, carteras y delta, pero deja el Balance total visible (hallazgo 1, re-verificado el 29 nov en el build corregido).
 
 ![montos ocultos](assets/auditoria-ui/capturas/pantalla071-inicio-montos-ocultos.png)
 
@@ -51,7 +51,11 @@ Ambos estados se pintan bien y los totales cambian de ventana.
 
 ### 3.3 Desglose por categoría
 
-El desglose con barras es correcto salvo el porcentaje pegado al monto (hallazgo 4). La lista de transacciones recientes usa rojo para gastos y verde para ingresos, que contrasta con el verde del editor (hallazgo 5).
+El desglose con barras es correcto; la separación entre monto y porcentaje quedó corregida (hallazgo 4, `auditoria-ui-fixes`):
+
+![desglose corregido](assets/auditoria-ui/capturas/pantalla0111-inicio-desglose-corregida.png)
+
+La lista de transacciones recientes usa rojo para gastos y verde para ingresos; el editor ahora coincide en el gasto (hallazgo 5 corregido en `auditoria-ui-fixes`).
 
 ![desglose](assets/auditoria-ui/capturas/pantalla0111-inicio-desglose.png)
 
@@ -62,6 +66,8 @@ Lista del día con filtros, calendario semanal y selector de cartera.
 ![transacciones](assets/auditoria-ui/capturas/pantalla072-transacciones-base.png)
 
 Sin captura válida: la ayuda "?" y el avance de día con "»»". En el recorrido, esos toques recargaban Inicio (hallazgo 6), así que las capturas correspondientes eran repeticiones y se quitaron. Pendiente en Expo Go.
+
+**Estado de las correcciones (29 nov).** Los hallazgos 2, 4 y 5 tienen corrección aplicada en la rama `auditoria-ui-fixes` del monorepo (sin fusionar ni subir); las capturas marcadas *corregida* se tomaron del build local con esa rama aplicada, con los mismos emuladores y semilla de siempre. El hallazgo 6 se re-diagnosticó: no hay recarga, es el toast "En desarrollo" (captura nueva en la sección 7). El hallazgo 1 sigue abierto: el Balance total queda visible con el ojito activo. El 3 (agente) y el 7 (calendario) siguen abiertos; el 3 tiene arreglo en curso por el equipo.
 
 ### 4.1 Calendario y día seleccionado
 
@@ -97,7 +103,9 @@ Sin captura válida: el formulario de nueva categoría y la lista de carteras fu
 
 ## 7. Informes
 
-Sin captura válida en el build web: los accesos "Ver informes" y "Ver detalles" recargan Inicio (hallazgo 6), así que las capturas tomadas como pantallas de informes eran repeticiones de Inicio y de su desglose, y se quitaron. Pendiente de capturar en Expo Go.
+Tocar "Ver informes" o "Ver detalles" lanza el toast "En desarrollo" y no navega a ninguna pantalla (hallazgo 6 re-diagnosticado: nunca hubo recarga). Los accesos a Transacciones desde Inicio sí navegan. Captura válida del toast:
+
+![toast ver informes](assets/auditoria-ui/capturas/pantalla0120-informes-toast.png)
 
 ## 8. Agente
 
