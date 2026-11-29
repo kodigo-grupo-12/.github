@@ -26,8 +26,6 @@
 <p>
   <a href="https://kodigo-grupo-12.github.io/monorepo/"><img src="assets/auditoria-ui/capturas/boton-app-en-vivo.png" width="480" alt="Abrir la app Cuéntame en vivo"/></a>
 </p>
-<p><a href="https://kodigo-grupo-12.github.io/monorepo/">https://kodigo-grupo-12.github.io/monorepo/</a><br/>
-Corre en el navegador · datos de demo · sin instalar nada</p>
 
 &nbsp;
 
