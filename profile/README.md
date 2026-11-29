@@ -23,6 +23,8 @@
   <a href="https://kodigo-grupo-12.github.io/monorepo/"><img src="https://img.shields.io/badge/CU%C3%89NTAME-APP%20EN%20VIVO-89b4fa?style=for-the-badge&logo=expo&logoColor=cdd6f4&labelColor=1e1e2e" alt="App Cuéntame en vivo"/></a>
 </h3>
 
+[![Video promocional de Cuéntame (30 segundos)](https://raw.githubusercontent.com/kodigo-grupo-12/.github/main/Assets/video-promo/portada.png)](https://kodigo-grupo-12.github.io/documentacion/video-promo/)
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/kodigo-grupo-12/.github/main/Assets/macchiato.png" width="400" alt="Divider"/>
 </p>
@@ -43,7 +45,9 @@
 <p align="center">
   <strong>INTEGRANTES</strong><br/>
   Roberto Carlos Flores Quintanilla<br/>
-  Raúl Alfredo Hernández Miranda
+  Raúl Alfredo Hernández Miranda<br/>
+  Katherine Noemy Vega Arriaza<br/>
+  Kevin Geovani Hernandez Garcia
   <!-- Agrega tu nombre aquí como tu primer commit -->
 </p>
 
